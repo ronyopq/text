@@ -422,6 +422,14 @@
   .ctx-sep{height:1px;background:var(--line-soft);margin:4px 5px;}
   .ctx-empty{padding:18px 10px;text-align:center;font-size:11px;opacity:.5;}
 
+
+  @media(max-width:560px){
+    .settings-row{align-items:flex-start;flex-wrap:wrap;}
+    .settings-row>div{flex:1 1 100%;min-width:0;}
+    .settings-row>.settings-select,.settings-row>.settings-number{width:100%;max-width:none;}
+    .editor-head-status{gap:6px;}
+  }
+
 </style>
 </head>
 <body>
@@ -1102,7 +1110,8 @@
     }else if(action==='copySel'){
       const value=hasSelection?editor.value.slice(start,end):editor.value;
       if(!value){showToast('Nothing to copy yet');return;}
-      showToast(await writeClipboardText(value)?'Copied to clipboard':'Could not copy — please copy manually','ok');
+      const copied=await writeClipboardText(value);
+      showToast(copied?'Copied to clipboard':'Could not copy — please copy manually',copied?'ok':'err');
     }else if(action==='paste'){
       try{
         if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error('Clipboard read unavailable');
@@ -1171,7 +1180,7 @@
   });
   ctxMenu.addEventListener('keydown',function(e){
     if(e.key==='Escape'){e.preventDefault();closeCtxMenu();editor.focus();return;}
-    const items=Array.from(ctxMenu.querySelectorAll('.ctx-item:not(:disabled)')).filter(function(item){return item.offsetParent!==null;});
+    const items=Array.from(ctxMenu.querySelectorAll('.ctx-item:not(:disabled)')).filter(function(item){return item.getClientRects().length>0&&getComputedStyle(item).display!=='none';});
     if(!items.length)return;
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){
       e.preventDefault();
@@ -1577,6 +1586,7 @@
     if($('goalProgressPercent'))$('goalProgressPercent').textContent=fmt.format(percent)+'%';
     if($('goalProgressFill'))$('goalProgressFill').style.width=percent+'%';
   }
+  window.updateWordStats=updateWordStats;
 
   /* ================= View switching ================= */
   const VIEW_META = {
@@ -2360,6 +2370,7 @@
       ?'বাংলা ও ইংরেজি সোশ্যাল মিডিয়া লেখা সাজান, প্রিভিউ দেখুন এবং ডিভাইসেই খসড়া সংরক্ষণ করুন।'
       :'A simple, private social media text studio. Style Bengali and English text, preview posts, save drafts and work offline.';
     if(window.updatePlatformCounter)window.updatePlatformCounter();
+    if(window.updateWordStats)window.updateWordStats();
   }
   button.addEventListener('click',function(){applyLanguage(currentLanguage==='en'?'bn':'en');});
   var savedLanguage='en';
