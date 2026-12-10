@@ -637,6 +637,7 @@
             <div class="editor-compose-caption"><strong>Compose your post</strong><span>Write, format and preview in one place</span></div>
             <div class="editor-compose-actions">
               <button class="editor-mini-btn" id="selectAllBtn" type="button">Select all</button>
+              <button class="editor-mini-btn" id="moreActionsBtn" type="button">More actions</button>
               <button class="editor-mini-btn" id="downloadTextBtn" type="button">Download .txt</button>
               <button class="editor-mini-btn" id="clearEditorBtn" type="button">Clear text</button>
             </div>
@@ -1197,6 +1198,11 @@
   /* ================= Editor quick actions ================= */
   $('selectAllBtn').addEventListener('click',function(){
     editor.focus();editor.select();lastSel={start:0,end:editor.value.length};
+  });
+  $('moreActionsBtn').addEventListener('click',function(){
+    lastSel={start:editor.selectionStart,end:editor.selectionEnd};
+    const rect=editor.getBoundingClientRect();
+    openCtxMenu(Math.max(8,Math.min(rect.left+18,window.innerWidth-314)),Math.max(8,Math.min(rect.top+26,window.innerHeight-80)));
   });
   $('downloadTextBtn').addEventListener('click',function(){
     if(!editor.value.trim()){showToast('Nothing to download yet');return;}
@@ -2236,6 +2242,7 @@
     "No usable keywords found":"ব্যবহারযোগ্য কীওয়ার্ড পাওয়া যায়নি",
     "Hashtags copied":"হ্যাশট্যাগ কপি হয়েছে",
     "Hashtags added to your post":"পোস্টে হ্যাশট্যাগ যুক্ত হয়েছে",
+    "More actions":"আরও অ্যাকশন",
     "Compose your post":"আপনার পোস্ট লিখুন",
     "Write, format and preview in one place":"এক জায়গায় লিখুন, সাজান ও প্রিভিউ দেখুন",
     "Select all":"সব নির্বাচন",
