@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A simple, private social media text studio. Style Bengali and English text, preview posts, save drafts and work offline.">
+<meta name="theme-color" content="#D98A20">
+<meta name="application-name" content="Text Studio">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Text — Social Media Text Studio">
+<meta property="og:description" content="Style your social media text, preview posts and keep drafts on your device.">
 <title>Text — Social Media Text Studio</title>
 <style>
   :root{
@@ -262,6 +270,56 @@
     .main{padding-bottom:60px;}
     .view{padding:16px 14px 50px;}
   }
+
+  /* ---------------- Platform guide & extra previews ---------------- */
+  .platform-tools{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 14px;margin:0 0 14px;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
+  .platform-control{display:flex;flex-direction:column;gap:6px;min-width:210px;}
+  .platform-control label{font-size:10px;font-weight:800;letter-spacing:1.1px;opacity:.55;}
+  .platform-control select{width:100%;}
+  .platform-meter{flex:1;min-width:180px;}
+  .platform-count-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:12px;}
+  .platform-count-row strong{font-size:13px;font-variant-numeric:tabular-nums;}
+  .platform-count-row span{opacity:.6;text-align:right;font-size:11px;}
+  .platform-track{height:6px;border-radius:99px;background:var(--line-soft);overflow:hidden;}
+  .platform-track span{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .18s ease,background .18s ease;}
+  .platform-track span.over{background:var(--danger);}
+  .platform-note{font-size:10.5px;opacity:.55;margin-top:7px;line-height:1.4;}
+  .preview-tabs{overflow-x:auto;flex-wrap:nowrap;max-width:100%;scrollbar-width:thin;}
+  .preview-tabs .tab-btn{flex-shrink:0;}
+  .ig-preview,.x-preview,.li-preview{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);color:var(--ink);}
+  .ig-preview{max-width:480px;margin:0 auto;}
+  .ig-top{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:12px;}
+  .ig-avatar,.x-avatar,.li-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    background:linear-gradient(135deg,var(--marigold),var(--rust));color:#241505;font-weight:800;}
+  .ig-top small{display:block;opacity:.5;font-size:10px;margin-top:2px;}
+  .ig-more{margin-left:auto;font-weight:800;letter-spacing:2px;}
+  .ig-photo{aspect-ratio:1.28;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;
+    background:linear-gradient(135deg,rgba(217,138,32,.18),rgba(47,111,98,.2));color:var(--ink);opacity:.65;font-size:11px;letter-spacing:1.5px;font-weight:800;}
+  .ig-actions{display:flex;gap:14px;padding:10px 14px;font-size:21px;}
+  .ig-actions .ig-save{margin-left:auto;}
+  .ig-caption{padding:0 14px 10px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;}
+  .ig-caption strong{margin-right:5px;}
+  .ig-muted{padding:0 14px 13px;font-size:10.5px;opacity:.5;}
+  .x-preview,.li-preview{padding:15px;}
+  .x-post,.li-head{display:flex;gap:11px;align-items:flex-start;}
+  .x-main,.li-main{flex:1;min-width:0;}
+  .x-name,.li-name{font-size:13px;font-weight:800;margin:1px 0 7px;}
+  .x-name span,.li-name span{font-size:11px;font-weight:400;opacity:.5;}
+  .x-body,.li-body{font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;}
+  .x-actions,.li-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line-soft);
+    font-size:11px;opacity:.55;flex-wrap:wrap;}
+  .li-head{margin-bottom:12px;}
+  .li-avatar{border-radius:8px;background:var(--teal);color:#fff;}
+  .li-head small{display:block;font-size:10.5px;opacity:.55;margin-top:3px;}
+  @media(max-width:600px){
+    .platform-tools{align-items:stretch;flex-direction:column;gap:12px;}
+    .platform-control{min-width:0;}
+    .platform-count-row{align-items:flex-start;}
+    .preview-tabs{justify-content:flex-start;}
+    .preview-tabs .tab-btn{padding:4px 9px;}
+  }
+
 </style>
 </head>
 <body>
@@ -328,6 +386,7 @@
         <button class="btn ghost danger" id="clearHistoryBtn">Clear history</button>
       </div>
       <div class="tb-actions" id="tbGeneric" style="display:none;"></div>
+      <button class="btn ghost" id="installBtn" style="display:none;" type="button">Install app</button>
       <button class="icon-btn" id="cmdkBtn" title="Search &amp; commands (Ctrl+K)">
         <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
       </button>
@@ -382,6 +441,24 @@
         <span class="chip decode" id="decodeBtn">Decode to normal</span>
       </div>
 
+      <div class="platform-tools" id="platformTools">
+        <div class="platform-control">
+          <label for="platformSelect">PLATFORM CHARACTER GUIDE</label>
+          <select class="wrap-select" id="platformSelect">
+            <option value="instagram">Instagram caption</option>
+            <option value="x">X post (standard)</option>
+            <option value="linkedin">LinkedIn post</option>
+            <option value="facebook">Facebook post</option>
+            <option value="whatsapp">WhatsApp message</option>
+          </select>
+        </div>
+        <div class="platform-meter">
+          <div class="platform-count-row"><strong id="platformCount">0 / 2,200 characters</strong><span id="platformRemaining">2,200 remaining</span></div>
+          <div class="platform-track" id="platformProgressBar" role="progressbar" aria-label="Platform character guide" aria-valuemin="0" aria-valuemax="2200" aria-valuenow="0"><span id="platformProgress"></span></div>
+          <div class="platform-note" id="platformNote">Counts visible characters, including spaces. Platform counting may differ.</div>
+        </div>
+      </div>
+
       <div class="studio">
         <div class="panel" id="editorPanel">
           <div class="panel-head"><span>Editor</span><span id="saveState">Ready</span></div>
@@ -399,6 +476,9 @@
             <div class="preview-tabs">
               <button class="tab-btn active" data-view2="fb">Facebook</button>
               <button class="tab-btn" data-view2="wa">WhatsApp</button>
+              <button class="tab-btn" data-view2="ig">Instagram</button>
+              <button class="tab-btn" data-view2="x">X</button>
+              <button class="tab-btn" data-view2="li">LinkedIn</button>
             </div>
           </div>
           <div class="preview-body">
@@ -414,6 +494,21 @@
             </div>
             <div id="waPreview" class="wa-wrap" style="display:none;">
               <div class="wa-bubble"><div class="wa-text empty" id="waText">Your styled message will appear here…</div><div class="wa-meta">10:41 PM ✓✓</div></div>
+            </div>
+            <div id="igPreview" class="ig-preview" style="display:none;">
+              <div class="ig-top"><div class="ig-avatar">T</div><div><strong>your.page</strong><small>Original audio</small></div><span class="ig-more">•••</span></div>
+              <div class="ig-photo">YOUR PHOTO / REEL PREVIEW</div>
+              <div class="ig-actions"><span>♡</span><span>◯</span><span>↗</span><span class="ig-save">▱</span></div>
+              <div class="ig-caption"><strong>your.page</strong><span id="igText" class="empty">Your Instagram caption will appear here…</span></div>
+              <div class="ig-muted">View all comments · Just now</div>
+            </div>
+            <div id="xPreview" class="x-preview" style="display:none;">
+              <div class="x-post"><div class="x-avatar">T</div><div class="x-main"><div class="x-name">Text Studio <span>@yourhandle · now</span></div><div class="x-body empty" id="xText">Your post will appear here…</div><div class="x-actions"><span>◯ 0</span><span>↻ 0</span><span>♡ 0</span><span>▤ 0</span><span>↗</span></div></div></div>
+            </div>
+            <div id="liPreview" class="li-preview" style="display:none;">
+              <div class="li-head"><div class="li-avatar">T</div><div class="li-main"><div class="li-name">Your Name <span>· You</span></div><small>Professional headline · Just now</small></div></div>
+              <div class="li-body empty" id="liText">Your LinkedIn post will appear here…</div>
+              <div class="li-actions"><span>Like</span><span>Comment</span><span>Repost</span><span>Send</span></div>
             </div>
           </div>
         </div>
@@ -840,14 +935,19 @@
     }
     if(raw.trim()===''){ waText.innerHTML='Your styled message will appear here…'; waText.classList.add('empty'); }
     else{ waText.classList.remove('empty'); waText.innerHTML = safe.replace(/\n/g,'<br>'); }
+    if(window.updateExtraPreviews) window.updateExtraPreviews();
+    if(window.updatePlatformCounter) window.updatePlatformCounter();
   }
   document.querySelectorAll('.tab-btn').forEach(function(btn){
     btn.addEventListener('click', function(){
       document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
       btn.classList.add('active');
       const v = btn.dataset.view2;
-      $('fbPreview').style.display = v==='fb' ? '' : 'none';
-      $('waPreview').style.display = v==='wa' ? 'flex' : 'none';
+      const previews = {fb:'fbPreview',wa:'waPreview',ig:'igPreview',x:'xPreview',li:'liPreview'};
+      Object.keys(previews).forEach(function(key){
+        const node = $(previews[key]);
+        if(node) node.style.display = key===v ? (key==='wa' ? 'flex' : 'block') : 'none';
+      });
     });
   });
 
@@ -1235,5 +1335,109 @@
   })();
 })();
 </script>
+
+<script>
+(function(){
+  'use strict';
+  var editor = document.getElementById('editor');
+  var platformSelect = document.getElementById('platformSelect');
+  var platformCount = document.getElementById('platformCount');
+  var platformRemaining = document.getElementById('platformRemaining');
+  var platformNote = document.getElementById('platformNote');
+  var progress = document.getElementById('platformProgress');
+  var progressBar = document.getElementById('platformProgressBar');
+  var numberFormat = new Intl.NumberFormat();
+  var platformGuides = {
+    instagram: {label:'Instagram',limit:2200,note:'Caption guide: up to 2,200 characters, including spaces and hashtags.'},
+    x: {label:'X',limit:280,note:'Standard post guide: 280 characters. URLs and some characters may be counted differently.'},
+    linkedin: {label:'LinkedIn',limit:3000,note:'Post guide: up to 3,000 characters.'},
+    facebook: {label:'Facebook',limit:63206,note:'Approximate post maximum. Platform limits and counting rules may change.'},
+    whatsapp: {label:'WhatsApp',limit:65536,note:'Approximate message text maximum. Client behavior may vary.'}
+  };
+  var segmenter = null;
+  try {
+    if(window.Intl && Intl.Segmenter) segmenter = new Intl.Segmenter('bn',{granularity:'grapheme'});
+  } catch(e) {}
+  function countCharacters(value){
+    if(segmenter){
+      var count = 0;
+      for(var part of segmenter.segment(value)) count++;
+      return count;
+    }
+    return Array.from(value).length;
+  }
+  function updatePlatformCounter(){
+    if(!editor || !platformSelect) return;
+    var text = editor.value || '';
+    var count = countCharacters(text);
+    var words = text.trim() ? text.trim().split(/\s+/u).length : 0;
+    var guide = platformGuides[platformSelect.value] || platformGuides.instagram;
+    var limit = guide.limit;
+    var over = count > limit;
+    var remaining = Math.max(0,limit-count);
+    if(platformCount) platformCount.textContent = numberFormat.format(count)+' / '+numberFormat.format(limit)+' characters';
+    if(platformRemaining) platformRemaining.textContent = over ? numberFormat.format(count-limit)+' over guide' : numberFormat.format(remaining)+' remaining';
+    if(platformNote) platformNote.textContent = guide.note+' Count: '+numberFormat.format(count)+' characters · '+numberFormat.format(words)+' words. This is a guide, not a platform validator.';
+    if(progress) {
+      progress.style.width = Math.min(100,(count/limit)*100)+'%';
+      progress.classList.toggle('over',over);
+    }
+    if(progressBar) {
+      progressBar.setAttribute('aria-valuemax',String(limit));
+      progressBar.setAttribute('aria-valuenow',String(Math.min(count,limit)));
+      progressBar.setAttribute('aria-valuetext',numberFormat.format(count)+' of '+numberFormat.format(limit)+' characters');
+    }
+    var charCount = document.getElementById('charCount');
+    if(charCount) charCount.textContent = numberFormat.format(count)+' characters · '+numberFormat.format(words)+' words';
+  }
+  function updateExtraPreviews(){
+    if(!editor) return;
+    var value = editor.value || '';
+    var empty = !value.trim();
+    var placeholders = {
+      igText:'Your Instagram caption will appear here…',
+      xText:'Your post will appear here…',
+      liText:'Your LinkedIn post will appear here…'
+    };
+    Object.keys(placeholders).forEach(function(id){
+      var node = document.getElementById(id);
+      if(!node) return;
+      node.textContent = empty ? placeholders[id] : value;
+      node.classList.toggle('empty',empty);
+    });
+  }
+  window.updatePlatformCounter = updatePlatformCounter;
+  window.updateExtraPreviews = updateExtraPreviews;
+  if(editor) editor.addEventListener('input',function(){updatePlatformCounter();updateExtraPreviews();});
+  if(platformSelect) platformSelect.addEventListener('change',updatePlatformCounter);
+  updatePlatformCounter();
+  updateExtraPreviews();
+
+  var installPrompt = null;
+  var installButton = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt',function(event){
+    event.preventDefault();
+    installPrompt = event;
+    if(installButton) installButton.style.display = 'inline-flex';
+  });
+  if(installButton) installButton.addEventListener('click',async function(){
+    if(!installPrompt) return;
+    installPrompt.prompt();
+    try { await installPrompt.userChoice; } catch(e) {}
+    installPrompt = null;
+    installButton.style.display = 'none';
+  });
+  window.addEventListener('appinstalled',function(){
+    if(installButton) installButton.style.display = 'none';
+  });
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
