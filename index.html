@@ -175,17 +175,7 @@
   .emoji-grid button:hover{background:var(--panel-soft);transform:scale(1.28);}
 
   /* ---------------- Context menu ---------------- */
-  .context-menu{position:fixed;z-index:200;background:var(--panel);border:1px solid var(--line);border-radius:11px;
-    box-shadow:var(--shadow);padding:6px;min-width:200px;max-height:72vh;overflow-y:auto;
-    opacity:0;transform:scale(.95);pointer-events:none;transform-origin:top left;transition:opacity .12s ease,transform .12s ease;}
-  .context-menu.open{opacity:1;transform:scale(1);pointer-events:auto;}
-  .ctx-item{padding:8px 10px;border-radius:7px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:9px;
-    transition:background .12s ease;}
-  .ctx-item:hover{background:var(--panel-soft);}
-  .ctx-item.disabled{opacity:.35;pointer-events:none;}
-  .ctx-item .k{width:18px;text-align:center;font-size:12px;opacity:.6;}
-  .ctx-sep{height:1px;background:var(--line-soft);margin:5px 3px;}
-  .ctx-label{padding:6px 10px 2px;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;opacity:.45;}
+
 
   /* ---------------- Cards: drafts / history / templates ---------------- */
   .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
@@ -347,6 +337,90 @@
     .hashtag-controls{grid-template-columns:1fr;}
     .hashtag-controls .hashtag-field:first-child{grid-column:auto;}
   }
+
+
+  /* ---------------- Modern writing workspace ---------------- */
+  .editor-head-status{display:flex;align-items:center;gap:10px;letter-spacing:0;text-transform:none;opacity:1;}
+  .editor-focus-btn{border:1px solid var(--line);background:var(--panel-soft);color:var(--ink);padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;}
+  .editor-focus-btn:hover{border-color:var(--teal);color:var(--teal);}
+  .editor-compose-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 14px 10px;flex-wrap:wrap;}
+  .editor-compose-caption{display:flex;flex-direction:column;gap:3px;min-width:140px;}
+  .editor-compose-caption strong{font-size:13px;}
+  .editor-compose-caption span{font-size:10.5px;opacity:.55;}
+  .editor-compose-actions{display:flex;gap:6px;flex-wrap:wrap;}
+  .editor-mini-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--panel-soft);color:var(--ink);
+    padding:7px 10px;border-radius:8px;font-size:11.5px;font-weight:650;cursor:pointer;transition:all .16s ease;}
+  .editor-mini-btn:hover{border-color:var(--teal);background:var(--panel);transform:translateY(-1px);}
+  .editor-input-shell{padding:0 14px 10px;}
+  textarea#editor{width:100%;min-height:340px;border:1px solid var(--line);border-radius:14px;outline:none;resize:vertical;
+    background:var(--panel-soft);color:var(--ink);font-size:17px;line-height:1.7;padding:19px 20px;
+    font-family:"Noto Sans Bengali",-apple-system,Segoe UI,Inter,sans-serif;display:block;overflow:auto;tab-size:2;
+    transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;}
+  textarea#editor:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(47,111,98,.12);background:var(--panel);}
+  textarea#editor::placeholder{color:var(--ink);opacity:.38;}
+  .editor-input-tip{display:flex;justify-content:space-between;gap:10px;padding:8px 3px 0;font-size:10.5px;opacity:.5;flex-wrap:wrap;}
+  .editor-goal{padding:0 16px 11px;}
+  .editor-goal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10.5px;opacity:.62;margin-bottom:6px;}
+  .editor-goal-track{height:5px;background:var(--line-soft);border-radius:99px;overflow:hidden;}
+  .editor-goal-track span{display:block;width:0;height:100%;border-radius:99px;background:var(--teal);transition:width .2s ease;}
+  .editor-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line-soft);
+    font-size:11px;opacity:1;flex-wrap:wrap;}
+  .editor-foot-stats{display:flex;gap:12px;flex-wrap:wrap;}
+  .editor-foot-stats span,.editor-foot>span{opacity:.65;font-family:ui-monospace,"IBM Plex Mono",Consolas,monospace;}
+  .editor-foot-stats span:first-child{font-weight:700;opacity:.9;color:var(--teal);}
+  .settings-select{min-width:112px;max-width:180px;}
+  .settings-number{width:92px;min-width:70px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--panel-soft);color:var(--ink);font:inherit;font-size:12px;}
+  .settings-check{width:19px;height:19px;accent-color:var(--teal);cursor:pointer;flex-shrink:0;}
+  .settings-action-row{padding:12px 16px;display:flex;justify-content:flex-end;gap:8px;}
+  .app-shell.focus-mode .sidebar,.app-shell.focus-mode .topbar{display:none!important;}
+  .app-shell.focus-mode .main{width:100%;min-width:0;}
+  .app-shell.focus-mode #view-editor{padding:12px max(12px,4vw) 40px;}
+  .app-shell.focus-mode #view-editor #advancedStylePanel,
+  .app-shell.focus-mode #view-editor #platformTools,
+  .app-shell.focus-mode #view-editor #hashtagPanel{display:none!important;}
+  .app-shell.focus-mode #view-editor .studio{grid-template-columns:1fr;}
+  .app-shell.focus-mode #view-editor .studio>.panel:not(#editorPanel){display:none!important;}
+  .app-shell.focus-mode #editorPanel{min-height:calc(100vh - 24px);}
+  .app-shell.focus-mode #editorPanel .editor-input-shell{flex:1;display:flex;flex-direction:column;}
+  .app-shell.focus-mode #editorPanel textarea#editor{flex:1;min-height:55vh;height:auto!important;}
+  #editorPanel.fs .editor-input-shell{flex:1;display:flex;flex-direction:column;}
+  #editorPanel.fs textarea#editor{flex:1;min-height:0;height:auto!important;}
+  @media(max-width:620px){
+    .editor-compose-tools{align-items:flex-start;flex-direction:column;}
+    .editor-compose-actions{width:100%;}
+    .editor-mini-btn{flex:1;}
+    textarea#editor{min-height:280px;padding:15px;font-size:16px;}
+    .editor-foot{align-items:flex-start;flex-direction:column;}
+    .editor-foot-stats{gap:9px;}
+    .editor-input-tip{font-size:10px;}
+  }
+
+  /* ---------------- Modern right-click menu ---------------- */
+  .context-menu{position:fixed;z-index:220;width:306px;max-width:calc(100vw - 16px);background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 55px rgba(0,0,0,.2);padding:9px;
+    max-height:min(78vh,650px);overflow:hidden;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    opacity:0;transform:translateY(5px) scale(.97);pointer-events:none;transform-origin:top left;transition:opacity .14s ease,transform .14s ease;}
+  .context-menu.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
+  .ctx-head{display:flex;justify-content:space-between;align-items:center;padding:4px 5px 9px;gap:10px;}
+  .ctx-head strong{display:block;font-size:13px;letter-spacing:0;text-transform:none;opacity:1;}
+  .ctx-head small{display:block;font-size:10px;opacity:.5;margin-top:2px;}
+  .ctx-close{width:27px;height:27px;border:1px solid var(--line);border-radius:8px;background:var(--panel-soft);color:var(--ink);font-size:17px;cursor:pointer;}
+  .ctx-search-wrap{display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel-soft);margin-bottom:7px;}
+  .ctx-search-wrap>span{opacity:.45;font-size:15px;}
+  .ctx-search{width:100%;min-width:0;border:0!important;outline:none!important;background:transparent!important;color:var(--ink);padding:9px 0!important;margin:0!important;font:inherit;font-size:12px!important;box-shadow:none!important;}
+  .ctx-scroll{max-height:min(57vh,470px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px;}
+  .ctx-section{padding:3px 0 5px;}
+  .ctx-group{padding:8px 8px 5px;font-size:9px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase;opacity:.42;}
+  .ctx-item{width:100%;min-height:38px;padding:5px 8px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer;
+    display:grid;grid-template-columns:29px minmax(0,1fr) auto;align-items:center;gap:9px;text-align:left;font:inherit;font-size:12px;
+    transition:background .12s ease,transform .12s ease;}
+  .ctx-item:hover,.ctx-item:focus-visible{background:var(--panel-soft);outline:none;transform:translateX(1px);}
+  .ctx-item:disabled{opacity:.3;cursor:not-allowed;transform:none;}
+  .ctx-icon{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--panel-soft);font-size:13px;}
+  .ctx-copy{min-width:0;font-weight:620;}
+  .ctx-shortcut{font-size:9px;color:var(--ink);opacity:.42;background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:5px;padding:2px 5px;white-space:nowrap;}
+  .ctx-sep{height:1px;background:var(--line-soft);margin:4px 5px;}
+  .ctx-empty{padding:18px 10px;text-align:center;font-size:11px;opacity:.5;}
 
 </style>
 </head>
@@ -547,11 +621,29 @@
 
       <div class="studio">
         <div class="panel" id="editorPanel">
-          <div class="panel-head"><span>Editor</span><span id="saveState">Ready</span></div>
-          <textarea id="editor" placeholder="লিখুন এখানে… / Write your post here. Select text, then right-click for style options."></textarea>
+          <div class="panel-head">
+            <span>Editor</span>
+            <div class="editor-head-status"><span id="saveState">Ready</span><button class="editor-focus-btn" id="focusModeBtn" type="button">Focus mode</button></div>
+          </div>
+          <div class="editor-compose-tools">
+            <div class="editor-compose-caption"><strong>Compose your post</strong><span>Write, format and preview in one place</span></div>
+            <div class="editor-compose-actions">
+              <button class="editor-mini-btn" id="selectAllBtn" type="button">Select all</button>
+              <button class="editor-mini-btn" id="downloadTextBtn" type="button">Download .txt</button>
+              <button class="editor-mini-btn" id="clearEditorBtn" type="button">Clear text</button>
+            </div>
+          </div>
+          <div class="editor-input-shell">
+            <textarea id="editor" spellcheck="true" autocapitalize="sentences" aria-label="Write your social media post" placeholder="Write your post here… You can use the toolbar or right-click for quick actions."></textarea>
+            <div class="editor-input-tip"><span>Tip: Select text to format only that part.</span><span>Tab ↹ inserts indentation</span></div>
+          </div>
+          <div class="editor-goal" id="editorGoal">
+            <div class="editor-goal-head"><span id="goalProgressLabel">0 / 150 words</span><span id="goalProgressPercent">0%</span></div>
+            <div class="editor-goal-track"><span id="goalProgressFill"></span></div>
+          </div>
           <div class="editor-foot">
-            <span id="charCount">0 characters</span>
-            <span id="fsHint">Right-click selected text for quick styling</span>
+            <div class="editor-foot-stats"><span id="charCount">0 characters</span><span id="wordCount">0 words</span><span id="readTime"></span></div>
+            <span id="fsHint">Right-click for quick formatting · Ctrl+Z to undo</span>
           </div>
           <button class="btn accent fs-exit" id="fsExitBtn" style="display:none;">✕ Exit full screen</button>
         </div>
@@ -629,6 +721,53 @@
               <button data-t="system">Auto</button>
             </div>
           </div>
+        </div>
+
+        <div class="ov-panel">
+          <div class="ov-head"><span>Editor preferences</span><span>Saved on this device</span></div>
+          <div class="settings-row">
+            <div><div class="settings-label">Font size</div><div class="settings-hint">Choose a comfortable writing size</div></div>
+            <select class="wrap-select settings-select" id="settingFontSize">
+              <option value="15">15 px</option><option value="16">16 px</option><option value="17">17 px</option><option value="18">18 px</option><option value="20">20 px</option><option value="22">22 px</option><option value="24">24 px</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Line spacing</div><div class="settings-hint">Adjust the distance between lines</div></div>
+            <select class="wrap-select settings-select" id="settingLineHeight">
+              <option value="1.4">Compact</option><option value="1.6">Comfortable</option><option value="1.7">Relaxed</option><option value="1.9">Wide</option><option value="2">Extra wide</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Auto-resize text box</div><div class="settings-hint">Grow as you write, or resize the box manually</div></div>
+            <input class="settings-check" id="settingAutoGrow" type="checkbox" checked>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Spell check</div><div class="settings-hint">Use your browser's spelling suggestions</div></div>
+            <input class="settings-check" id="settingSpellcheck" type="checkbox" checked>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Auto-save while typing</div><div class="settings-hint">Keep a local copy on this device as you write</div></div>
+            <input class="settings-check" id="settingAutoSave" type="checkbox" checked>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Tab key inserts spaces</div><div class="settings-hint">Indent text instead of moving to the next control</div></div>
+            <input class="settings-check" id="settingTabIndent" type="checkbox" checked>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Daily writing goal</div><div class="settings-hint">Track your progress in the editor</div></div>
+            <input class="settings-number" id="settingWordGoal" type="number" min="25" max="2000" step="25" value="150">
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Default platform</div><div class="settings-hint">Preselect this platform in the character guide</div></div>
+            <select class="wrap-select settings-select" id="settingDefaultPlatform">
+              <option value="instagram">Instagram</option><option value="x">X</option><option value="linkedin">LinkedIn</option><option value="facebook">Facebook</option><option value="whatsapp">WhatsApp</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Focus mode</div><div class="settings-hint">Hide distractions and expand the writing area</div></div>
+            <button class="btn ghost" id="settingFocusModeBtn" type="button">Start focus mode</button>
+          </div>
+          <div class="settings-action-row"><button class="btn ghost" id="resetEditorPrefsBtn" type="button">Reset editor settings</button></div>
         </div>
 
         <div class="ov-panel">
