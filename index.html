@@ -1106,7 +1106,8 @@
     if(action==='cut'){
       if(!hasSelection)return;
       const value=editor.value.slice(start,end);
-      await writeClipboardText(value);
+      const copied=await writeClipboardText(value);
+      if(!copied){showToast('Could not copy — please copy manually','err');return;}
       replaceRange(start,end,'');showToast('Cut','ok');
     }else if(action==='copySel'){
       const value=hasSelection?editor.value.slice(start,end):editor.value;
@@ -1199,7 +1200,8 @@
   $('selectAllBtn').addEventListener('click',function(){
     editor.focus();editor.select();lastSel={start:0,end:editor.value.length};
   });
-  $('moreActionsBtn').addEventListener('click',function(){
+  $('moreActionsBtn').addEventListener('click',function(e){
+    e.stopPropagation();
     lastSel={start:editor.selectionStart,end:editor.selectionEnd};
     const rect=editor.getBoundingClientRect();
     openCtxMenu(Math.max(8,Math.min(rect.left+18,window.innerWidth-314)),Math.max(8,Math.min(rect.top+26,window.innerHeight-80)));
