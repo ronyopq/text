@@ -974,7 +974,7 @@
       const insertion=selected?selected.split('\n').map(function(line){return '  '+line;}).join('\n'):'  ';
       replaceRange(start,end,insertion);
       editor.setSelectionRange(start+insertion.length,start+insertion.length);
-      lastSel={start+insertion.length,end:start+insertion.length};
+      lastSel={start:start+insertion.length,end:start+insertion.length};
       return;
     }
     if(mod && e.key.toLowerCase()==='z' && !e.shiftKey){ e.preventDefault(); doUndo(); }
