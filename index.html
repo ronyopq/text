@@ -1579,11 +1579,11 @@
   var progressBar = document.getElementById('platformProgressBar');
   var numberFormat = new Intl.NumberFormat();
   var platformGuides = {
-    instagram: {label:'Instagram',limit:2200,note:'Caption guide: up to 2,200 characters, including spaces and hashtags.'},
-    x: {label:'X',limit:280,note:'Standard post guide: 280 characters. URLs and some characters may be counted differently.'},
-    linkedin: {label:'LinkedIn',limit:3000,note:'Post guide: up to 3,000 characters.'},
-    facebook: {label:'Facebook',limit:63206,note:'Approximate post maximum. Platform limits and counting rules may change.'},
-    whatsapp: {label:'WhatsApp',limit:65536,note:'Approximate message text maximum. Client behavior may vary.'}
+    instagram: {label:'Instagram',limit:2200,note:'Caption guide: up to 2,200 characters, including spaces and hashtags.',noteBn:'ক্যাপশন নির্দেশিকা: স্পেস ও হ্যাশট্যাগসহ সর্বোচ্চ ২,২০০ অক্ষর।'},
+    x: {label:'X',limit:280,note:'Standard post guide: 280 characters. URLs and some characters may be counted differently.',noteBn:'সাধারণ পোস্ট নির্দেশিকা: ২৮০ অক্ষর। URL ও কিছু চিহ্ন ভিন্নভাবে গণনা হতে পারে।'},
+    linkedin: {label:'LinkedIn',limit:3000,note:'Post guide: up to 3,000 characters.',noteBn:'পোস্ট নির্দেশিকা: সর্বোচ্চ ৩,০০০ অক্ষর।'},
+    facebook: {label:'Facebook',limit:63206,note:'Approximate post maximum. Platform limits and counting rules may change.',noteBn:'আনুমানিক পোস্ট সীমা। প্ল্যাটফর্মের নিয়ম পরিবর্তিত হতে পারে।'},
+    whatsapp: {label:'WhatsApp',limit:65536,note:'Approximate message text maximum. Client behavior may vary.',noteBn:'আনুমানিক বার্তা সীমা। অ্যাপভেদে আচরণ ভিন্ন হতে পারে।'}
   };
   var segmenter = null;
   try {
@@ -1606,9 +1606,13 @@
     var limit = guide.limit;
     var over = count > limit;
     var remaining = Math.max(0,limit-count);
-    if(platformCount) platformCount.textContent = numberFormat.format(count)+' / '+numberFormat.format(limit)+' characters';
-    if(platformRemaining) platformRemaining.textContent = over ? numberFormat.format(count-limit)+' over guide' : numberFormat.format(remaining)+' remaining';
-    if(platformNote) platformNote.textContent = guide.note+' Count: '+numberFormat.format(count)+' characters · '+numberFormat.format(words)+' words. This is a guide, not a platform validator.';
+    var isBn = document.documentElement.lang === 'bn';
+    var fmt = new Intl.NumberFormat(isBn?'bn-BD':'en-US');
+    if(platformCount) platformCount.textContent = fmt.format(count)+' / '+fmt.format(limit)+(isBn?' অক্ষর':' characters');
+    if(platformRemaining) platformRemaining.textContent = over
+      ? fmt.format(count-limit)+(isBn?' বেশি':' over guide')
+      : fmt.format(remaining)+(isBn?' বাকি':' remaining');
+    if(platformNote) platformNote.textContent = (isBn?guide.noteBn:guide.note)+' '+(isBn?'গণনা: ':'Count: ')+fmt.format(count)+(isBn?' অক্ষর · ':' characters · ')+fmt.format(words)+(isBn?' শব্দ। এটি একটি নির্দেশিকা, প্ল্যাটফর্মের চূড়ান্ত যাচাই নয়।':' words. This is a guide, not a platform validator.');
     if(progress) {
       progress.style.width = Math.min(100,(count/limit)*100)+'%';
       progress.classList.toggle('over',over);
@@ -1616,10 +1620,10 @@
     if(progressBar) {
       progressBar.setAttribute('aria-valuemax',String(limit));
       progressBar.setAttribute('aria-valuenow',String(Math.min(count,limit)));
-      progressBar.setAttribute('aria-valuetext',numberFormat.format(count)+' of '+numberFormat.format(limit)+' characters');
+      progressBar.setAttribute('aria-valuetext',fmt.format(count)+(isBn?' এর মধ্যে ':' of ')+fmt.format(limit)+(isBn?' অক্ষর':' characters'));
     }
     var charCount = document.getElementById('charCount');
-    if(charCount) charCount.textContent = numberFormat.format(count)+' characters · '+numberFormat.format(words)+' words';
+    if(charCount) charCount.textContent = fmt.format(count)+(isBn?' অক্ষর · ':' characters · ')+fmt.format(words)+(isBn?' শব্দ':' words');
   }
   function updateExtraPreviews(){
     if(!editor) return;
