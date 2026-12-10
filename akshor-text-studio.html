@@ -175,17 +175,7 @@
   .emoji-grid button:hover{background:var(--panel-soft);transform:scale(1.28);}
 
   /* ---------------- Context menu ---------------- */
-  .context-menu{position:fixed;z-index:200;background:var(--panel);border:1px solid var(--line);border-radius:11px;
-    box-shadow:var(--shadow);padding:6px;min-width:200px;max-height:72vh;overflow-y:auto;
-    opacity:0;transform:scale(.95);pointer-events:none;transform-origin:top left;transition:opacity .12s ease,transform .12s ease;}
-  .context-menu.open{opacity:1;transform:scale(1);pointer-events:auto;}
-  .ctx-item{padding:8px 10px;border-radius:7px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:9px;
-    transition:background .12s ease;}
-  .ctx-item:hover{background:var(--panel-soft);}
-  .ctx-item.disabled{opacity:.35;pointer-events:none;}
-  .ctx-item .k{width:18px;text-align:center;font-size:12px;opacity:.6;}
-  .ctx-sep{height:1px;background:var(--line-soft);margin:5px 3px;}
-  .ctx-label{padding:6px 10px 2px;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;opacity:.45;}
+
 
   /* ---------------- Cards: drafts / history / templates ---------------- */
   .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
@@ -347,6 +337,90 @@
     .hashtag-controls{grid-template-columns:1fr;}
     .hashtag-controls .hashtag-field:first-child{grid-column:auto;}
   }
+
+
+  /* ---------------- Modern writing workspace ---------------- */
+  .editor-head-status{display:flex;align-items:center;gap:10px;letter-spacing:0;text-transform:none;opacity:1;}
+  .editor-focus-btn{border:1px solid var(--line);background:var(--panel-soft);color:var(--ink);padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;}
+  .editor-focus-btn:hover{border-color:var(--teal);color:var(--teal);}
+  .editor-compose-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 14px 10px;flex-wrap:wrap;}
+  .editor-compose-caption{display:flex;flex-direction:column;gap:3px;min-width:140px;}
+  .editor-compose-caption strong{font-size:13px;}
+  .editor-compose-caption span{font-size:10.5px;opacity:.55;}
+  .editor-compose-actions{display:flex;gap:6px;flex-wrap:wrap;}
+  .editor-mini-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--panel-soft);color:var(--ink);
+    padding:7px 10px;border-radius:8px;font-size:11.5px;font-weight:650;cursor:pointer;transition:all .16s ease;}
+  .editor-mini-btn:hover{border-color:var(--teal);background:var(--panel);transform:translateY(-1px);}
+  .editor-input-shell{padding:0 14px 10px;}
+  textarea#editor{width:100%;min-height:340px;border:1px solid var(--line);border-radius:14px;outline:none;resize:vertical;
+    background:var(--panel-soft);color:var(--ink);font-size:17px;line-height:1.7;padding:19px 20px;
+    font-family:"Noto Sans Bengali",-apple-system,Segoe UI,Inter,sans-serif;display:block;overflow:auto;tab-size:2;
+    transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;}
+  textarea#editor:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(47,111,98,.12);background:var(--panel);}
+  textarea#editor::placeholder{color:var(--ink);opacity:.38;}
+  .editor-input-tip{display:flex;justify-content:space-between;gap:10px;padding:8px 3px 0;font-size:10.5px;opacity:.5;flex-wrap:wrap;}
+  .editor-goal{padding:0 16px 11px;}
+  .editor-goal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10.5px;opacity:.62;margin-bottom:6px;}
+  .editor-goal-track{height:5px;background:var(--line-soft);border-radius:99px;overflow:hidden;}
+  .editor-goal-track span{display:block;width:0;height:100%;border-radius:99px;background:var(--teal);transition:width .2s ease;}
+  .editor-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line-soft);
+    font-size:11px;opacity:1;flex-wrap:wrap;}
+  .editor-foot-stats{display:flex;gap:12px;flex-wrap:wrap;}
+  .editor-foot-stats span,.editor-foot>span{opacity:.65;font-family:ui-monospace,"IBM Plex Mono",Consolas,monospace;}
+  .editor-foot-stats span:first-child{font-weight:700;opacity:.9;color:var(--teal);}
+  .settings-select{min-width:112px;max-width:180px;}
+  .settings-number{width:92px;min-width:70px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--panel-soft);color:var(--ink);font:inherit;font-size:12px;}
+  .settings-check{width:19px;height:19px;accent-color:var(--teal);cursor:pointer;flex-shrink:0;}
+  .settings-action-row{padding:12px 16px;display:flex;justify-content:flex-end;gap:8px;}
+  .app-shell.focus-mode .sidebar,.app-shell.focus-mode .topbar{display:none!important;}
+  .app-shell.focus-mode .main{width:100%;min-width:0;}
+  .app-shell.focus-mode #view-editor{padding:12px max(12px,4vw) 40px;}
+  .app-shell.focus-mode #view-editor #advancedStylePanel,
+  .app-shell.focus-mode #view-editor #platformTools,
+  .app-shell.focus-mode #view-editor #hashtagPanel{display:none!important;}
+  .app-shell.focus-mode #view-editor .studio{grid-template-columns:1fr;}
+  .app-shell.focus-mode #view-editor .studio>.panel:not(#editorPanel){display:none!important;}
+  .app-shell.focus-mode #editorPanel{min-height:calc(100vh - 24px);}
+  .app-shell.focus-mode #editorPanel .editor-input-shell{flex:1;display:flex;flex-direction:column;}
+  .app-shell.focus-mode #editorPanel textarea#editor{flex:1;min-height:55vh;height:auto!important;}
+  #editorPanel.fs .editor-input-shell{flex:1;display:flex;flex-direction:column;}
+  #editorPanel.fs textarea#editor{flex:1;min-height:0;height:auto!important;}
+  @media(max-width:620px){
+    .editor-compose-tools{align-items:flex-start;flex-direction:column;}
+    .editor-compose-actions{width:100%;}
+    .editor-mini-btn{flex:1;}
+    textarea#editor{min-height:280px;padding:15px;font-size:16px;}
+    .editor-foot{align-items:flex-start;flex-direction:column;}
+    .editor-foot-stats{gap:9px;}
+    .editor-input-tip{font-size:10px;}
+  }
+
+  /* ---------------- Modern right-click menu ---------------- */
+  .context-menu{position:fixed;z-index:220;width:306px;max-width:calc(100vw - 16px);background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 55px rgba(0,0,0,.2);padding:9px;
+    max-height:min(78vh,650px);overflow:hidden;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    opacity:0;transform:translateY(5px) scale(.97);pointer-events:none;transform-origin:top left;transition:opacity .14s ease,transform .14s ease;}
+  .context-menu.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
+  .ctx-head{display:flex;justify-content:space-between;align-items:center;padding:4px 5px 9px;gap:10px;}
+  .ctx-head strong{display:block;font-size:13px;letter-spacing:0;text-transform:none;opacity:1;}
+  .ctx-head small{display:block;font-size:10px;opacity:.5;margin-top:2px;}
+  .ctx-close{width:27px;height:27px;border:1px solid var(--line);border-radius:8px;background:var(--panel-soft);color:var(--ink);font-size:17px;cursor:pointer;}
+  .ctx-search-wrap{display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel-soft);margin-bottom:7px;}
+  .ctx-search-wrap>span{opacity:.45;font-size:15px;}
+  .ctx-search{width:100%;min-width:0;border:0!important;outline:none!important;background:transparent!important;color:var(--ink);padding:9px 0!important;margin:0!important;font:inherit;font-size:12px!important;box-shadow:none!important;}
+  .ctx-scroll{max-height:min(57vh,470px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px;}
+  .ctx-section{padding:3px 0 5px;}
+  .ctx-group{padding:8px 8px 5px;font-size:9px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase;opacity:.42;}
+  .ctx-item{width:100%;min-height:38px;padding:5px 8px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer;
+    display:grid;grid-template-columns:29px minmax(0,1fr) auto;align-items:center;gap:9px;text-align:left;font:inherit;font-size:12px;
+    transition:background .12s ease,transform .12s ease;}
+  .ctx-item:hover,.ctx-item:focus-visible{background:var(--panel-soft);outline:none;transform:translateX(1px);}
+  .ctx-item:disabled{opacity:.3;cursor:not-allowed;transform:none;}
+  .ctx-icon{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--panel-soft);font-size:13px;}
+  .ctx-copy{min-width:0;font-weight:620;}
+  .ctx-shortcut{font-size:9px;color:var(--ink);opacity:.42;background:var(--panel-soft);border:1px solid var(--line-soft);border-radius:5px;padding:2px 5px;white-space:nowrap;}
+  .ctx-sep{height:1px;background:var(--line-soft);margin:4px 5px;}
+  .ctx-empty{padding:18px 10px;text-align:center;font-size:11px;opacity:.5;}
 
 </style>
 </head>
@@ -547,11 +621,29 @@
 
       <div class="studio">
         <div class="panel" id="editorPanel">
-          <div class="panel-head"><span>Editor</span><span id="saveState">Ready</span></div>
-          <textarea id="editor" placeholder="লিখুন এখানে… / Write your post here. Select text, then right-click for style options."></textarea>
+          <div class="panel-head">
+            <span>Editor</span>
+            <div class="editor-head-status"><span id="saveState">Ready</span><button class="editor-focus-btn" id="focusModeBtn" type="button">Focus mode</button></div>
+          </div>
+          <div class="editor-compose-tools">
+            <div class="editor-compose-caption"><strong>Compose your post</strong><span>Write, format and preview in one place</span></div>
+            <div class="editor-compose-actions">
+              <button class="editor-mini-btn" id="selectAllBtn" type="button">Select all</button>
+              <button class="editor-mini-btn" id="downloadTextBtn" type="button">Download .txt</button>
+              <button class="editor-mini-btn" id="clearEditorBtn" type="button">Clear text</button>
+            </div>
+          </div>
+          <div class="editor-input-shell">
+            <textarea id="editor" spellcheck="true" autocapitalize="sentences" aria-label="Write your social media post" placeholder="Write your post here… You can use the toolbar or right-click for quick actions."></textarea>
+            <div class="editor-input-tip"><span>Tip: Select text to format only that part.</span><span>Tab ↹ inserts indentation</span></div>
+          </div>
+          <div class="editor-goal" id="editorGoal">
+            <div class="editor-goal-head"><span id="goalProgressLabel">0 / 150 words</span><span id="goalProgressPercent">0%</span></div>
+            <div class="editor-goal-track"><span id="goalProgressFill"></span></div>
+          </div>
           <div class="editor-foot">
-            <span id="charCount">0 characters</span>
-            <span id="fsHint">Right-click selected text for quick styling</span>
+            <div class="editor-foot-stats"><span id="charCount">0 characters</span><span id="wordCount">0 words</span><span id="readTime"></span></div>
+            <span id="fsHint">Right-click for quick formatting · Ctrl+Z to undo</span>
           </div>
           <button class="btn accent fs-exit" id="fsExitBtn" style="display:none;">✕ Exit full screen</button>
         </div>
@@ -629,6 +721,53 @@
               <button data-t="system">Auto</button>
             </div>
           </div>
+        </div>
+
+        <div class="ov-panel">
+          <div class="ov-head"><span>Editor preferences</span><span>Saved on this device</span></div>
+          <div class="settings-row">
+            <div><div class="settings-label">Font size</div><div class="settings-hint">Choose a comfortable writing size</div></div>
+            <select class="wrap-select settings-select" id="settingFontSize">
+              <option value="15">15 px</option><option value="16">16 px</option><option value="17">17 px</option><option value="18">18 px</option><option value="20">20 px</option><option value="22">22 px</option><option value="24">24 px</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Line spacing</div><div class="settings-hint">Adjust the distance between lines</div></div>
+            <select class="wrap-select settings-select" id="settingLineHeight">
+              <option value="1.4">Compact</option><option value="1.6">Comfortable</option><option value="1.7">Relaxed</option><option value="1.9">Wide</option><option value="2">Extra wide</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Auto-resize text box</div><div class="settings-hint">Grow as you write, or resize the box manually</div></div>
+            <input class="settings-check" id="settingAutoGrow" type="checkbox" checked>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Spell check</div><div class="settings-hint">Use your browser's spelling suggestions</div></div>
+            <input class="settings-check" id="settingSpellcheck" type="checkbox" checked>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Auto-save while typing</div><div class="settings-hint">Keep a local copy on this device as you write</div></div>
+            <input class="settings-check" id="settingAutoSave" type="checkbox" checked>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Tab key inserts spaces</div><div class="settings-hint">Indent text instead of moving to the next control</div></div>
+            <input class="settings-check" id="settingTabIndent" type="checkbox" checked>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Daily writing goal</div><div class="settings-hint">Track your progress in the editor</div></div>
+            <input class="settings-number" id="settingWordGoal" type="number" min="25" max="2000" step="25" value="150">
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Default platform</div><div class="settings-hint">Preselect this platform in the character guide</div></div>
+            <select class="wrap-select settings-select" id="settingDefaultPlatform">
+              <option value="instagram">Instagram</option><option value="x">X</option><option value="linkedin">LinkedIn</option><option value="facebook">Facebook</option><option value="whatsapp">WhatsApp</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div><div class="settings-label">Focus mode</div><div class="settings-hint">Hide distractions and expand the writing area</div></div>
+            <button class="btn ghost" id="settingFocusModeBtn" type="button">Start focus mode</button>
+          </div>
+          <div class="settings-action-row"><button class="btn ghost" id="resetEditorPrefsBtn" type="button">Reset editor settings</button></div>
         </div>
 
         <div class="ov-panel">
@@ -716,6 +855,10 @@
   "use strict";
   const $ = (id)=>document.getElementById(id);
   const editor = $('editor');
+  const EDITOR_PREFS_KEY = 'textstudio_editor_preferences';
+  const DEFAULT_EDITOR_PREFS = {fontSize:17,lineHeight:1.7,autoGrow:true,spellcheck:true,autoSave:true,tabIndent:true,wordGoal:150,defaultPlatform:'instagram',focusMode:false};
+  let editorPrefs = Object.assign({},DEFAULT_EDITOR_PREFS);
+  try{ const savedPrefs=JSON.parse(localStorage.getItem(EDITOR_PREFS_KEY)||'{}'); editorPrefs=Object.assign({},DEFAULT_EDITOR_PREFS,savedPrefs); }catch(e){}
 
   /* ================= Unicode style engine ================= */
   function buildRange(upperStart,lowerStart,digitStart,exceptions){
@@ -824,6 +967,16 @@
   editor.addEventListener('beforeinput', function(){ if(burstStart===null) burstStart = editor.value; });
   editor.addEventListener('keydown', function(e){
     const mod = e.ctrlKey || e.metaKey;
+    if(e.key==='Tab' && editorPrefs.tabIndent && !mod && !e.altKey){
+      e.preventDefault();
+      const start=editor.selectionStart,end=editor.selectionEnd;
+      const selected=editor.value.slice(start,end);
+      const insertion=selected?selected.split('\n').map(function(line){return '  '+line;}).join('\n'):'  ';
+      replaceRange(start,end,insertion);
+      editor.setSelectionRange(start+insertion.length,start+insertion.length);
+      lastSel={start:start+insertion.length,end:start+insertion.length};
+      return;
+    }
     if(mod && e.key.toLowerCase()==='z' && !e.shiftKey){ e.preventDefault(); doUndo(); }
     else if(mod && (e.key.toLowerCase()==='y' || (e.key.toLowerCase()==='z'&&e.shiftKey))){ e.preventDefault(); doRedo(); }
   });
@@ -831,25 +984,31 @@
   $('redoBtn').addEventListener('click', doRedo);
 
   /* ================= Editor helpers ================= */
-  function getSelection(){ return {start:editor.selectionStart, end:editor.selectionEnd}; }
+  function getSelection(){
+    if(ctxMenu&&ctxMenu.classList.contains('open'))return {start:lastSel.start,end:lastSel.end};
+    return {start:editor.selectionStart,end:editor.selectionEnd};
+  }
   function replaceRange(start,end,newText){
     pushUndo();
     const val = editor.value;
     editor.value = val.slice(0,start)+newText+val.slice(end);
     editor.focus();
     editor.setSelectionRange(start,start+newText.length);
+    lastSel={start:start,end:start+newText.length};
     onEditorChange();
   }
   function transform(fn){
-    const {start,end} = getSelection();
+    const selection=getSelection();
+    const start=selection.start,end=selection.end;
     if(end>start){ replaceRange(start,end, fn(editor.value.slice(start,end))); }
     else {
       pushUndo();
-      const s = editor.selectionStart;
+      const caret = selection.start;
       editor.value = fn(editor.value);
       editor.focus();
-      const pos = Math.min(s, editor.value.length);
+      const pos = Math.min(caret, editor.value.length);
       editor.setSelectionRange(pos,pos);
+      lastSel={start:pos,end:pos};
       onEditorChange();
     }
   }
@@ -871,59 +1030,182 @@
     e.target.selectedIndex = 0;
   });
 
-  /* ================= Right-click context menu ================= */
+  /* ================= Modern right-click context menu ================= */
   const ctxMenu = $('ctxMenu');
+  function ctxRow(action,icon,label,shortcut,disabled){
+    return '<button type="button" class="ctx-item" data-action="'+action+'"'+(disabled?' disabled':'')+'>'+
+      '<span class="ctx-icon">'+icon+'</span><span class="ctx-copy">'+label+'</span>'+
+      (shortcut?'<kbd class="ctx-shortcut">'+shortcut+'</kbd>':'')+'</button>';
+  }
+  function ctxSection(title,items){
+    return '<section class="ctx-section"><div class="ctx-group">'+title+'</div>'+items+'</section>';
+  }
   function buildCtxItems(){
-    let html = '';
-    html += ctxRow('cut','✂','Cut');
-    html += ctxRow('copySel','⧉','Copy');
-    html += '<div class="ctx-sep"></div>';
-    html += '<div class="ctx-label">Style selection</div>';
-    Object.keys(STYLE_LABELS).forEach(function(key){ html += ctxRow(key,'A',STYLE_LABELS[key]); });
-    html += ctxRow('underline','U','Underline');
-    html += ctxRow('strike','S','Strikethrough');
-    html += '<div class="ctx-sep"></div>';
-    html += ctxRow('decode','↺','Decode to normal');
-    html += '<div class="ctx-sep"></div>';
-    html += ctxRow('deco1','✦','Bangla wrap ✦ … ✦');
-    html += ctxRow('deco2','৺','Bangla wrap ৺ … ৺');
-    return html;
+    const selected=lastSel.end>lastSel.start;
+    let html='<div class="ctx-head"><div><strong>Quick text actions</strong><small>'+(selected?'Selected text':'Whole post / cursor')+'</small></div>'+
+      '<button type="button" class="ctx-close" data-close aria-label="Close menu">×</button></div>'+
+      '<div class="ctx-search-wrap"><span>⌕</span><input class="ctx-search" id="ctxSearch" type="search" placeholder="Find an action…" autocomplete="off"></div>'+
+      '<div class="ctx-scroll">';
+    html+=ctxSection('Clipboard & editing',
+      ctxRow('cut','✂','Cut','Ctrl+X',!selected)+
+      ctxRow('copySel','▢','Copy',selected?'Ctrl+C':'Ctrl+C',false)+
+      ctxRow('paste','▣','Paste','Ctrl+V',false)+
+      ctxRow('selectAll','↔','Select all','Ctrl+A',false)+
+      ctxRow('duplicate','⧉','Duplicate selection / line','',false)+
+      ctxRow('clear','⌫','Clear selection / post','',false));
+    let styles='';
+    Object.keys(STYLE_LABELS).forEach(function(key){styles+=ctxRow(key,'A',STYLE_LABELS[key],'',false);});
+    styles+=ctxRow('underline','U','Underline','',false)+ctxRow('strike','S','Strikethrough','',false)+ctxRow('decode','↺','Decode to normal','',false);
+    html+=ctxSection('Font styles',styles);
+    html+=ctxSection('Text layout',
+      ctxRow('uppercase','AA','Uppercase','',false)+
+      ctxRow('lowercase','aa','Lowercase','',false)+
+      ctxRow('titlecase','Aa','Title Case','',false)+
+      ctxRow('bullets','•','Bullet list','',false)+
+      ctxRow('numbered','1.','Numbered list','',false)+
+      ctxRow('quote','❝','Quote lines','',false)+
+      ctxRow('deco1','✦','Bangla wrap ✦ … ✦','',false)+
+      ctxRow('deco2','৺','Bangla wrap ৺ … ৺','',false));
+    return html+'</div>';
   }
-  function ctxRow(action,mark,label){ return '<div class="ctx-item" data-action="'+action+'"><span class="k">'+mark+'</span>'+label+'</div>'; }
-
   function openCtxMenu(x,y){
-    ctxMenu.innerHTML = buildCtxItems();
+    ctxMenu.innerHTML=buildCtxItems();
+    ctxMenu.style.left='0px';ctxMenu.style.top='0px';ctxMenu.style.visibility='hidden';
     ctxMenu.classList.add('open');
-    ctxMenu.style.left='0px'; ctxMenu.style.top='0px';
-    const rect = ctxMenu.getBoundingClientRect();
-    const mx = Math.min(x, window.innerWidth-rect.width-10);
-    const my = Math.min(y, window.innerHeight-rect.height-10);
-    ctxMenu.style.left = Math.max(6,mx)+'px';
-    ctxMenu.style.top = Math.max(6,my)+'px';
+    const rect=ctxMenu.getBoundingClientRect();
+    const left=Math.max(8,Math.min(x,window.innerWidth-rect.width-8));
+    const top=Math.max(8,Math.min(y,window.innerHeight-rect.height-8));
+    ctxMenu.style.left=left+'px';ctxMenu.style.top=top+'px';ctxMenu.style.visibility='';
+    const search=ctxMenu.querySelector('#ctxSearch');
+    if(search)setTimeout(function(){search.focus();},0);
   }
-  function closeCtxMenu(){ ctxMenu.classList.remove('open'); }
-  editor.addEventListener('contextmenu', function(e){
-    e.preventDefault();
-    lastSel = {start:editor.selectionStart, end:editor.selectionEnd};
-    openCtxMenu(e.clientX, e.clientY);
-  });
-  ctxMenu.addEventListener('click', function(e){
-    const item = e.target.closest('.ctx-item'); if(!item) return;
-    const action = item.dataset.action;
+  function closeCtxMenu(){ctxMenu.classList.remove('open');}
+  async function writeClipboardText(value){
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value);return true;}
+    }catch(e){}
+    try{
+      const helper=document.createElement('textarea');
+      helper.value=value;helper.style.position='fixed';helper.style.opacity='0';
+      document.body.appendChild(helper);helper.select();
+      const ok=document.execCommand('copy');helper.remove();return !!ok;
+    }catch(e){return false;}
+  }
+  async function runContextAction(action){
+    const selection=getSelection();
+    const start=selection.start,end=selection.end,hasSelection=end>start;
     if(action==='cut'){
-      const {start,end}=getSelection();
-      if(end>start){ navigator.clipboard.writeText(editor.value.slice(start,end)).catch(function(){}); replaceRange(start,end,''); showToast('Cut'); }
-    } else if(action==='copySel'){
-      const {start,end}=getSelection();
-      const text = end>start ? editor.value.slice(start,end) : editor.value;
-      navigator.clipboard.writeText(text).then(function(){ showToast('Copied'); }).catch(function(){ showToast('Could not copy'); });
-    } else if(action==='deco1'){ transform(function(t){return '✦'+t+'✦';}); }
-    else if(action==='deco2'){ transform(function(t){return '৺'+t+'৺';}); }
-    else { runStyleAction(action); }
+      if(!hasSelection)return;
+      const value=editor.value.slice(start,end);
+      await writeClipboardText(value);
+      replaceRange(start,end,'');showToast('Cut','ok');
+    }else if(action==='copySel'){
+      const value=hasSelection?editor.value.slice(start,end):editor.value;
+      if(!value){showToast('Nothing to copy yet');return;}
+      showToast(await writeClipboardText(value)?'Copied to clipboard':'Could not copy — please copy manually','ok');
+    }else if(action==='paste'){
+      try{
+        if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error('Clipboard read unavailable');
+        const value=await navigator.clipboard.readText();
+        if(value)replaceRange(start,end,value);
+        else showToast('Clipboard is empty');
+      }catch(e){showToast('Paste permission unavailable. Use Ctrl+V.','err');}
+    }else if(action==='selectAll'){
+      editor.focus();editor.select();lastSel={start:0,end:editor.value.length};closeCtxMenu();return;
+    }else if(action==='clear'){
+      if(!editor.value)return;
+      if(hasSelection)replaceRange(start,end,'');
+      else{
+        const ok=await confirmDialog('This will clear the entire text in the editor.','Clear the post?');
+        if(ok)replaceRange(0,editor.value.length,'');
+      }
+    }else if(action==='duplicate'){
+      let a=start,b=end;
+      if(!hasSelection){
+        const caret=editor.selectionStart;
+        a=editor.value.lastIndexOf('\n',Math.max(0,caret-1))+1;
+        const next=editor.value.indexOf('\n',caret);
+        b=next<0?editor.value.length:next;
+      }
+      const chunk=editor.value.slice(a,b);
+      if(chunk)replaceRange(b,b,'\n'+chunk);
+    }else if(action==='deco1'){
+      transform(function(t){return '✦'+t+'✦';});
+    }else if(action==='deco2'){
+      transform(function(t){return '৺'+t+'৺';});
+    }else if(['uppercase','lowercase','titlecase','bullets','numbered','quote'].includes(action)){
+      transform(function(t){return applyAdvancedTransform(t,action);});
+    }else{
+      runStyleAction(action);
+    }
     closeCtxMenu();
+  }
+  editor.addEventListener('contextmenu',function(e){
+    e.preventDefault();
+    lastSel={start:editor.selectionStart,end:editor.selectionEnd};
+    openCtxMenu(e.clientX,e.clientY);
   });
-  document.addEventListener('click', function(e){ if(!ctxMenu.contains(e.target)) closeCtxMenu(); });
-  document.addEventListener('scroll', closeCtxMenu, true);
+  ctxMenu.addEventListener('click',async function(e){
+    if(e.target.closest('[data-close]')){closeCtxMenu();editor.focus();return;}
+    const item=e.target.closest('.ctx-item');
+    if(!item||item.disabled)return;
+    await runContextAction(item.dataset.action);
+  });
+  ctxMenu.addEventListener('input',function(e){
+    if(e.target.id!=='ctxSearch')return;
+    const query=e.target.value.trim().toLocaleLowerCase();
+    let any=false;
+    ctxMenu.querySelectorAll('.ctx-section').forEach(function(section){
+      let sectionVisible=false;
+      section.querySelectorAll('.ctx-item').forEach(function(item){
+        const visible=!query||item.textContent.toLocaleLowerCase().includes(query);
+        item.style.display=visible?'':'none';
+        if(visible)sectionVisible=true;
+      });
+      section.style.display=sectionVisible?'':'none';
+      if(sectionVisible)any=true;
+    });
+    let empty=ctxMenu.querySelector('.ctx-empty');
+    if(!any&&!empty){empty=document.createElement('div');empty.className='ctx-empty';empty.textContent='No actions found';ctxMenu.querySelector('.ctx-scroll').appendChild(empty);}
+    if(any&&empty)empty.remove();
+  });
+  ctxMenu.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){e.preventDefault();closeCtxMenu();editor.focus();return;}
+    const items=Array.from(ctxMenu.querySelectorAll('.ctx-item:not(:disabled)')).filter(function(item){return item.offsetParent!==null;});
+    if(!items.length)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      const current=items.indexOf(document.activeElement);
+      const next=e.key==='ArrowDown'?(current+1)%items.length:(current<=0?items.length-1:current-1);
+      items[next].focus();
+    }else if(e.key==='Enter'&&e.target.id==='ctxSearch'){
+      e.preventDefault();items[0].click();
+    }
+  });
+  document.addEventListener('click',function(e){if(!ctxMenu.contains(e.target))closeCtxMenu();});
+  document.addEventListener('scroll',closeCtxMenu,true);
+
+  /* ================= Editor quick actions ================= */
+  $('selectAllBtn').addEventListener('click',function(){
+    editor.focus();editor.select();lastSel={start:0,end:editor.value.length};
+  });
+  $('downloadTextBtn').addEventListener('click',function(){
+    if(!editor.value.trim()){showToast('Nothing to download yet');return;}
+    const blob=new Blob([editor.value],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download='text-studio-post-'+new Date().toISOString().slice(0,10)+'.txt';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    showToast('Text file downloaded','ok');
+  });
+  $('clearEditorBtn').addEventListener('click',async function(){
+    if(!editor.value)return;
+    const ok=await confirmDialog('This will clear the entire text in the editor.','Clear the post?');
+    if(ok){replaceRange(0,editor.value.length,'');editor.focus();}
+  });
+  $('focusModeBtn').addEventListener('click',function(){setFocusMode(!editorPrefs.focusMode);});
+
 
   /* ================= Emoji popover ================= */
   const EMOJI_CATS = [
@@ -999,8 +1281,41 @@
   /* ================= Autosize ================= */
   function autoSize(){
     if(fsMode) return;
+    if(!editorPrefs.autoGrow){editor.style.height='';return;}
     editor.style.height='auto';
     editor.style.height = editor.scrollHeight+'px';
+  }
+  function saveEditorPreferences(){
+    try{localStorage.setItem(EDITOR_PREFS_KEY,JSON.stringify(editorPrefs));}catch(e){}
+  }
+  function applyEditorPreferences(){
+    editor.style.fontSize=(Number(editorPrefs.fontSize)||17)+'px';
+    editor.style.lineHeight=String(Number(editorPrefs.lineHeight)||1.7);
+    editor.spellcheck=!!editorPrefs.spellcheck;
+    editor.style.resize=editorPrefs.autoGrow?'none':'vertical';
+    editor.style.overflowY=editorPrefs.autoGrow?'hidden':'auto';
+    const shell=document.querySelector('.app-shell');
+    if(shell)shell.classList.toggle('focus-mode',!!editorPrefs.focusMode);
+    if($('settingFontSize'))$('settingFontSize').value=String(editorPrefs.fontSize);
+    if($('settingLineHeight'))$('settingLineHeight').value=String(editorPrefs.lineHeight);
+    if($('settingAutoGrow'))$('settingAutoGrow').checked=!!editorPrefs.autoGrow;
+    if($('settingSpellcheck'))$('settingSpellcheck').checked=!!editorPrefs.spellcheck;
+    if($('settingAutoSave'))$('settingAutoSave').checked=!!editorPrefs.autoSave;
+    if($('settingTabIndent'))$('settingTabIndent').checked=!!editorPrefs.tabIndent;
+    if($('settingWordGoal'))$('settingWordGoal').value=String(editorPrefs.wordGoal);
+    if($('settingDefaultPlatform'))$('settingDefaultPlatform').value=editorPrefs.defaultPlatform;
+    if($('platformSelect'))$('platformSelect').value=editorPrefs.defaultPlatform;
+    if($('focusModeBtn'))$('focusModeBtn').textContent=editorPrefs.focusMode?'Exit focus mode':'Focus mode';
+    if($('settingFocusModeBtn'))$('settingFocusModeBtn').textContent=editorPrefs.focusMode?'Exit focus mode':'Start focus mode';
+    if(editorPrefs.autoGrow)autoSize();else editor.style.height='';
+    if(typeof updateWordStats==='function')updateWordStats();
+    if(window.updatePlatformCounter)window.updatePlatformCounter();
+  }
+  function setFocusMode(enabled){
+    editorPrefs.focusMode=!!enabled;
+    saveEditorPreferences();
+    applyEditorPreferences();
+    if(enabled)switchView('editor');
   }
   window.addEventListener('resize', autoSize);
 
@@ -1047,13 +1362,17 @@
   let saveTimer=null, historyTimer=null;
   function onEditorChange(){
     $('charCount').textContent = editor.value.length+' characters';
+    updateWordStats();
     renderPreview(); autoSize();
-    $('saveState').textContent='Editing…'; $('saveState').style.opacity='.65';
+    $('saveState').textContent=editorPrefs.autoSave?'Editing…':'Auto-save off';
+    $('saveState').style.opacity='.72';
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(function(){
-      const ok = store.set('akshor_current', editor.value);
-      $('saveState').textContent = ok ? 'Saved just now' : 'Storage unavailable';
-    },600);
+    if(editorPrefs.autoSave){
+      saveTimer = setTimeout(function(){
+        const ok = store.set('akshor_current', editor.value);
+        $('saveState').textContent = ok ? 'Saved just now' : 'Storage unavailable';
+      },600);
+    }
     clearTimeout(historyTimer);
     historyTimer = setTimeout(function(){
       const last = history[0];
@@ -1246,10 +1565,17 @@
   /* ================= Word count / reading time ================= */
   function updateWordStats(){
     const raw = editor.value.trim();
-    const words = raw ? raw.split(/\s+/).length : 0;
+    const words = raw ? raw.split(/\s+/u).filter(Boolean).length : 0;
     const mins = words ? Math.max(1, Math.round(words/200)) : 0;
-    $('wordCount').textContent = words+' words';
-    $('readTime').textContent = mins ? '~'+mins+' min read' : '';
+    const isBn=document.documentElement.lang==='bn';
+    const fmt=new Intl.NumberFormat(isBn?'bn-BD':'en-US');
+    if($('wordCount'))$('wordCount').textContent=fmt.format(words)+(isBn?' শব্দ':' words');
+    if($('readTime'))$('readTime').textContent=mins?(isBn?'প্রায় '+fmt.format(mins)+' মিনিট পড়া':'~'+fmt.format(mins)+' min read'):'';
+    const goal=Math.max(1,Number(editorPrefs.wordGoal)||150);
+    const percent=Math.min(100,Math.round(words/goal*100));
+    if($('goalProgressLabel'))$('goalProgressLabel').textContent=fmt.format(words)+' / '+fmt.format(goal)+(isBn?' শব্দ':' words');
+    if($('goalProgressPercent'))$('goalProgressPercent').textContent=fmt.format(percent)+'%';
+    if($('goalProgressFill'))$('goalProgressFill').style.width=percent+'%';
   }
 
   /* ================= View switching ================= */
@@ -1303,9 +1629,41 @@
     setThemePref(b.dataset.t);
   });
 
+  /* ================= Editor preferences ================= */
+  function commitEditorPreference(key,value){
+    editorPrefs[key]=value;
+    saveEditorPreferences();
+    applyEditorPreferences();
+    if(key==='autoSave'){
+      clearTimeout(saveTimer);
+      if(editorPrefs.autoSave)onEditorChange();
+      else $('saveState').textContent='Auto-save off';
+    }
+    showToast('Editor settings saved','ok');
+  }
+  $('settingFontSize').addEventListener('change',function(){commitEditorPreference('fontSize',Math.max(15,Math.min(24,parseInt(this.value,10)||17)));});
+  $('settingLineHeight').addEventListener('change',function(){commitEditorPreference('lineHeight',Math.max(1.3,Math.min(2,parseFloat(this.value)||1.7)));});
+  $('settingAutoGrow').addEventListener('change',function(){commitEditorPreference('autoGrow',this.checked);});
+  $('settingSpellcheck').addEventListener('change',function(){commitEditorPreference('spellcheck',this.checked);});
+  $('settingAutoSave').addEventListener('change',function(){commitEditorPreference('autoSave',this.checked);});
+  $('settingTabIndent').addEventListener('change',function(){commitEditorPreference('tabIndent',this.checked);});
+  $('settingWordGoal').addEventListener('change',function(){
+    const goal=Math.max(25,Math.min(2000,parseInt(this.value,10)||150));
+    this.value=goal;commitEditorPreference('wordGoal',goal);
+  });
+  $('settingDefaultPlatform').addEventListener('change',function(){commitEditorPreference('defaultPlatform',this.value);});
+  $('settingFocusModeBtn').addEventListener('click',function(){setFocusMode(!editorPrefs.focusMode);});
+  $('resetEditorPrefsBtn').addEventListener('click',function(){
+    editorPrefs=Object.assign({},DEFAULT_EDITOR_PREFS);
+    saveEditorPreferences();applyEditorPreferences();
+    if(editorPrefs.autoSave)onEditorChange();
+    showToast('Editor settings reset','ok');
+  });
+  applyEditorPreferences();
+
   /* ================= Backup: export / import / clear all ================= */
   $('exportBtn').addEventListener('click', function(){
-    const payload = { drafts:drafts, history:history, current:editor.value, copies:copies, exportedAt:new Date().toISOString() };
+    const payload = { drafts:drafts, history:history, current:editor.value, copies:copies, editorPrefs:editorPrefs, exportedAt:new Date().toISOString() };
     const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1328,6 +1686,10 @@
         drafts = data.drafts.map(function(d){ return {id:d.id||uid(), name:d.name||'Untitled Draft', text:d.text||'', pinned:!!d.pinned, created:d.created||''}; });
         history = data.history.map(function(h){ return {id:h.id||uid(), text:h.text||'', created:h.created||''}; });
         copies = typeof data.copies==='number' ? data.copies : copies;
+        if(data.editorPrefs&&typeof data.editorPrefs==='object'){
+          editorPrefs=Object.assign({},DEFAULT_EDITOR_PREFS,data.editorPrefs);
+          saveEditorPreferences();applyEditorPreferences();
+        }
         store.set('akshor_drafts',drafts); store.set('akshor_history',history); store.set('akshor_copies',copies);
         renderDrafts(); renderHistory(); renderStats();
         showToast('Backup imported','ok'); logActivity('Imported a workspace backup');
@@ -1338,8 +1700,9 @@
   $('clearAllBtn').addEventListener('click', async function(){
     const ok = await confirmDialog('Every draft, history version and setting on this device will be permanently deleted.', 'Clear all workspace data?');
     if(!ok) return;
-    ['akshor_drafts','akshor_history','akshor_activity','akshor_copies','akshor_current'].forEach(function(k){ try{localStorage.removeItem(k);}catch(e){} });
+    ['akshor_drafts','akshor_history','akshor_activity','akshor_copies','akshor_current',EDITOR_PREFS_KEY].forEach(function(k){ try{localStorage.removeItem(k);}catch(e){} });
     drafts=[]; history=[]; activity=[]; copies=0;
+    editorPrefs=Object.assign({},DEFAULT_EDITOR_PREFS);applyEditorPreferences();
     pushUndo(); editor.value=''; onEditorChange();
     renderDrafts(); renderHistory(); renderActivity(); renderStats();
     showToast('Workspace cleared');
@@ -1558,9 +1921,11 @@
   (function restore(){
     const saved = store.get('akshor_current', '');
     if(saved) editor.value = saved;
+    applyEditorPreferences();
+    if(editorPrefs.focusMode)switchView('editor');
     renderPreview(); renderStats(); renderActivity(); renderHistory(); renderDrafts(); renderTemplates(); updateWordStats();
     setTimeout(autoSize, 30);
-    $('saveState').textContent = editor.value ? 'Restored' : 'Ready';
+    $('saveState').textContent = editorPrefs.autoSave?(editor.value ? 'Restored' : 'Ready'):'Auto-save off';
     $('charCount').textContent = editor.value.length+' characters';
     updateUndoButtons();
   })();
@@ -1861,6 +2226,66 @@
     "No usable keywords found":"ব্যবহারযোগ্য কীওয়ার্ড পাওয়া যায়নি",
     "Hashtags copied":"হ্যাশট্যাগ কপি হয়েছে",
     "Hashtags added to your post":"পোস্টে হ্যাশট্যাগ যুক্ত হয়েছে",
+    "Compose your post":"আপনার পোস্ট লিখুন",
+    "Write, format and preview in one place":"এক জায়গায় লিখুন, সাজান ও প্রিভিউ দেখুন",
+    "Select all":"সব নির্বাচন",
+    "Download .txt":"টেক্সট ফাইল ডাউনলোড",
+    "Clear text":"লেখা মুছুন",
+    "Write your post here… You can use the toolbar or right-click for quick actions.":"এখানে পোস্ট লিখুন… টুলবার অথবা রাইট-ক্লিক মেনু ব্যবহার করুন।",
+    "Tip: Select text to format only that part.":"পরামর্শ: নির্দিষ্ট অংশ সাজাতে সেটি নির্বাচন করুন।",
+    "Tab ↹ inserts indentation":"Tab ↹ চাপলে ইনডেন্ট হবে",
+    "Focus mode":"ফোকাস মোড",
+    "Exit focus mode":"ফোকাস মোড বন্ধ করুন",
+    "Start focus mode":"ফোকাস মোড চালু করুন",
+    "Editor preferences":"এডিটর সেটিংস",
+    "Saved on this device":"এই ডিভাইসে সংরক্ষিত",
+    "Font size":"লেখার আকার",
+    "Choose a comfortable writing size":"স্বাচ্ছন্দ্য অনুযায়ী লেখার আকার বেছে নিন",
+    "Line spacing":"লাইনের ফাঁক",
+    "Adjust the distance between lines":"লাইনের মধ্যবর্তী দূরত্ব ঠিক করুন",
+    "Compact":"ঘন",
+    "Comfortable":"স্বাচ্ছন্দ্যপূর্ণ",
+    "Relaxed":"আরামদায়ক",
+    "Wide":"বেশি ফাঁক",
+    "Extra wide":"আরও বেশি ফাঁক",
+    "Auto-resize text box":"টেক্সট বক্স স্বয়ংক্রিয়ভাবে বড় হবে",
+    "Grow as you write, or resize the box manually":"লেখার সঙ্গে বক্স বড় হবে, অথবা নিজে আকার পরিবর্তন করুন",
+    "Spell check":"বানান যাচাই",
+    "Use your browser's spelling suggestions":"ব্রাউজারের বানান পরামর্শ ব্যবহার করুন",
+    "Auto-save while typing":"লেখার সময় স্বয়ংক্রিয় সংরক্ষণ",
+    "Keep a local copy on this device as you write":"লেখার সঙ্গে এই ডিভাইসে কপি সংরক্ষণ করুন",
+    "Tab key inserts spaces":"Tab চাপলে স্পেস যোগ হবে",
+    "Indent text instead of moving to the next control":"পরের কন্ট্রোলে না গিয়ে লেখায় ইনডেন্ট দিন",
+    "Daily writing goal":"দৈনিক লেখার লক্ষ্য",
+    "Track your progress in the editor":"এডিটরে আপনার অগ্রগতি দেখুন",
+    "Default platform":"ডিফল্ট প্ল্যাটফর্ম",
+    "Preselect this platform in the character guide":"অক্ষর গণনায় এই প্ল্যাটফর্ম আগে থেকে নির্বাচন করুন",
+    "Hide distractions and expand the writing area":"মনোযোগ নষ্ট করে এমন অংশ লুকিয়ে লেখার জায়গা বড় করুন",
+    "Reset editor settings":"এডিটর সেটিংস রিসেট",
+    "Editor settings saved":"এডিটর সেটিংস সংরক্ষিত",
+    "Editor settings reset":"এডিটর সেটিংস রিসেট হয়েছে",
+    "Auto-save off":"স্বয়ংক্রিয় সংরক্ষণ বন্ধ",
+    "Quick text actions":"দ্রুত টেক্সট অ্যাকশন",
+    "Selected text":"নির্বাচিত লেখা",
+    "Whole post / cursor":"সম্পূর্ণ পোস্ট / কার্সর",
+    "Close menu":"মেনু বন্ধ করুন",
+    "Find an action…":"কোনো অ্যাকশন খুঁজুন…",
+    "Clipboard & editing":"ক্লিপবোর্ড ও সম্পাদনা",
+    "Paste":"পেস্ট",
+    "Duplicate selection / line":"নির্বাচিত লেখা / লাইন ডুপ্লিকেট",
+    "Clear selection / post":"নির্বাচিত লেখা / পোস্ট মুছুন",
+    "Font styles":"ফন্ট স্টাইল",
+    "Text layout":"লেখার বিন্যাস",
+    "Uppercase":"বড় হাতের অক্ষর",
+    "Lowercase":"ছোট হাতের অক্ষর",
+    "Quote lines":"উদ্ধৃতি লাইন",
+    "No actions found":"কোনো অ্যাকশন পাওয়া যায়নি",
+    "Paste permission unavailable. Use Ctrl+V.":"পেস্টের অনুমতি পাওয়া যায়নি। Ctrl+V ব্যবহার করুন।",
+    "Nothing to download yet":"ডাউনলোড করার মতো লেখা নেই",
+    "Text file downloaded":"টেক্সট ফাইল ডাউনলোড হয়েছে",
+    "Clear the post?":"পোস্টের লেখা মুছে ফেলবেন?",
+    "This will clear the entire text in the editor.":"এতে এডিটরের সম্পূর্ণ লেখা মুছে যাবে।",
+    "Write your social media post":"আপনার সোশ্যাল মিডিয়া পোস্ট লিখুন",
     "Switch language":"ভাষা পরিবর্তন করুন",
     "Change language":"ভাষা পরিবর্তন করুন",
     "Right-click selected text for quick styling":"দ্রুত স্টাইল প্রয়োগ করতে নির্বাচিত লেখায় রাইট-ক্লিক করুন",
