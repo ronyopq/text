@@ -1629,9 +1629,41 @@
     setThemePref(b.dataset.t);
   });
 
+  /* ================= Editor preferences ================= */
+  function commitEditorPreference(key,value){
+    editorPrefs[key]=value;
+    saveEditorPreferences();
+    applyEditorPreferences();
+    if(key==='autoSave'){
+      clearTimeout(saveTimer);
+      if(editorPrefs.autoSave)onEditorChange();
+      else $('saveState').textContent='Auto-save off';
+    }
+    showToast('Editor settings saved','ok');
+  }
+  $('settingFontSize').addEventListener('change',function(){commitEditorPreference('fontSize',Math.max(15,Math.min(24,parseInt(this.value,10)||17)));});
+  $('settingLineHeight').addEventListener('change',function(){commitEditorPreference('lineHeight',Math.max(1.3,Math.min(2,parseFloat(this.value)||1.7)));});
+  $('settingAutoGrow').addEventListener('change',function(){commitEditorPreference('autoGrow',this.checked);});
+  $('settingSpellcheck').addEventListener('change',function(){commitEditorPreference('spellcheck',this.checked);});
+  $('settingAutoSave').addEventListener('change',function(){commitEditorPreference('autoSave',this.checked);});
+  $('settingTabIndent').addEventListener('change',function(){commitEditorPreference('tabIndent',this.checked);});
+  $('settingWordGoal').addEventListener('change',function(){
+    const goal=Math.max(25,Math.min(2000,parseInt(this.value,10)||150));
+    this.value=goal;commitEditorPreference('wordGoal',goal);
+  });
+  $('settingDefaultPlatform').addEventListener('change',function(){commitEditorPreference('defaultPlatform',this.value);});
+  $('settingFocusModeBtn').addEventListener('click',function(){setFocusMode(!editorPrefs.focusMode);});
+  $('resetEditorPrefsBtn').addEventListener('click',function(){
+    editorPrefs=Object.assign({},DEFAULT_EDITOR_PREFS);
+    saveEditorPreferences();applyEditorPreferences();
+    if(editorPrefs.autoSave)onEditorChange();
+    showToast('Editor settings reset','ok');
+  });
+  applyEditorPreferences();
+
   /* ================= Backup: export / import / clear all ================= */
   $('exportBtn').addEventListener('click', function(){
-    const payload = { drafts:drafts, history:history, current:editor.value, copies:copies, exportedAt:new Date().toISOString() };
+    const payload = { drafts:drafts, history:history, current:editor.value, copies:copies, editorPrefs:editorPrefs, exportedAt:new Date().toISOString() };
     const blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1654,6 +1686,10 @@
         drafts = data.drafts.map(function(d){ return {id:d.id||uid(), name:d.name||'Untitled Draft', text:d.text||'', pinned:!!d.pinned, created:d.created||''}; });
         history = data.history.map(function(h){ return {id:h.id||uid(), text:h.text||'', created:h.created||''}; });
         copies = typeof data.copies==='number' ? data.copies : copies;
+        if(data.editorPrefs&&typeof data.editorPrefs==='object'){
+          editorPrefs=Object.assign({},DEFAULT_EDITOR_PREFS,data.editorPrefs);
+          saveEditorPreferences();applyEditorPreferences();
+        }
         store.set('akshor_drafts',drafts); store.set('akshor_history',history); store.set('akshor_copies',copies);
         renderDrafts(); renderHistory(); renderStats();
         showToast('Backup imported','ok'); logActivity('Imported a workspace backup');
@@ -1664,8 +1700,9 @@
   $('clearAllBtn').addEventListener('click', async function(){
     const ok = await confirmDialog('Every draft, history version and setting on this device will be permanently deleted.', 'Clear all workspace data?');
     if(!ok) return;
-    ['akshor_drafts','akshor_history','akshor_activity','akshor_copies','akshor_current'].forEach(function(k){ try{localStorage.removeItem(k);}catch(e){} });
+    ['akshor_drafts','akshor_history','akshor_activity','akshor_copies','akshor_current',EDITOR_PREFS_KEY].forEach(function(k){ try{localStorage.removeItem(k);}catch(e){} });
     drafts=[]; history=[]; activity=[]; copies=0;
+    editorPrefs=Object.assign({},DEFAULT_EDITOR_PREFS);applyEditorPreferences();
     pushUndo(); editor.value=''; onEditorChange();
     renderDrafts(); renderHistory(); renderActivity(); renderStats();
     showToast('Workspace cleared');
@@ -1884,9 +1921,11 @@
   (function restore(){
     const saved = store.get('akshor_current', '');
     if(saved) editor.value = saved;
+    applyEditorPreferences();
+    if(editorPrefs.focusMode)switchView('editor');
     renderPreview(); renderStats(); renderActivity(); renderHistory(); renderDrafts(); renderTemplates(); updateWordStats();
     setTimeout(autoSize, 30);
-    $('saveState').textContent = editor.value ? 'Restored' : 'Ready';
+    $('saveState').textContent = editorPrefs.autoSave?(editor.value ? 'Restored' : 'Ready'):'Auto-save off';
     $('charCount').textContent = editor.value.length+' characters';
     updateUndoButtons();
   })();
