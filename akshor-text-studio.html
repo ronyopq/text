@@ -1885,6 +1885,8 @@
   var textOriginals=new WeakMap();
   var currentLanguage='en';
   function translatedText(node){
+    var parent=node.parentElement;
+    if(parent&&parent.closest('.fb-text,.wa-text,.ig-caption,.x-body,.li-body,.item-preview,.item-title,.activity-item,.cmdk-item'))return;
     if(!textOriginals.has(node))textOriginals.set(node,node.nodeValue);
     var original=textOriginals.get(node);
     var trimmed=original.trim();
