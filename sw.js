@@ -1,4 +1,4 @@
-const CACHE_NAME = "text-studio-v9";
+const CACHE_NAME = "text-studio-v10";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", function(event) {
