@@ -431,6 +431,114 @@
     .editor-head-status{gap:6px;}
   }
 
+
+  /* ---------------- Clean interface refinement ---------------- */
+  :root{
+    --shadow:0 1px 2px rgba(27,29,34,.035),0 5px 16px rgba(27,29,34,.045);
+    --radius:14px;
+  }
+  html.dark{
+    --shadow:0 1px 2px rgba(0,0,0,.2),0 6px 18px rgba(0,0,0,.16);
+  }
+  .sidebar{width:204px;padding:20px 10px;background:var(--panel);}
+  .sb-brand{padding:3px 10px 17px;margin-bottom:16px;}
+  .nav-item{padding:10px 11px;font-size:13px;border-radius:10px;margin-bottom:4px;}
+  .nav-item:hover{transform:none;}
+  .main{background:var(--paper);}
+  .topbar{padding:12px 22px;background:color-mix(in srgb,var(--paper) 92%,var(--panel));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+  .topbar h1{font-size:18px;}
+  .view{padding:18px 22px 48px;}
+  .stat-grid{gap:12px;margin-bottom:18px;}
+  .stat-card,.ov-panel,.panel,.item-card{box-shadow:var(--shadow);}
+  .stat-card{padding:14px 16px;}
+  .stat-card:hover,.item-card:hover{transform:none;}
+  .ov-head{letter-spacing:1px;font-size:10.5px;}
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0;margin-bottom:10px;
+    background:transparent;border:0;border-radius:0;box-shadow:none;}
+  .toolbar-primary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .toolbar .chip{padding:7px 11px;font-size:12px;border-radius:8px;background:var(--panel);}
+  .toolbar .chip:hover{transform:none;box-shadow:none;}
+  .toolbar-overflow{position:relative;flex-shrink:0;}
+  .toolbar-more-trigger{display:flex;align-items:center;gap:7px;list-style:none;cursor:pointer;padding:8px 12px;
+    border:1px solid var(--line);border-radius:9px;background:var(--panel);font-size:12px;font-weight:650;color:var(--ink);}
+  .toolbar-more-trigger::-webkit-details-marker{display:none;}
+  .toolbar-more-icon{font-size:15px;line-height:1;color:var(--teal);}
+  .toolbar-overflow[open] .toolbar-more-trigger{border-color:var(--teal);color:var(--teal);}
+  .toolbar-overflow-content{position:absolute;z-index:30;right:0;top:calc(100% + 7px);width:min(430px,calc(100vw - 28px));
+    display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:12px;background:var(--panel);
+    border:1px solid var(--line);border-radius:13px;box-shadow:0 14px 38px rgba(0,0,0,.14);}
+  .tool-disclosure,.settings-disclosure{display:block;margin-bottom:10px;box-shadow:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .tool-disclosure-summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:11px 14px;list-style:none;cursor:pointer;
+    color:var(--ink);font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;opacity:1;}
+  .tool-disclosure-summary::-webkit-details-marker{display:none;}
+  .tool-disclosure-summary::after{content:"+";display:flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:2px;
+    border-radius:7px;background:var(--panel-soft);color:var(--teal);font-size:16px;font-weight:500;}
+  .tool-disclosure[open]>.tool-disclosure-summary,.settings-disclosure[open]>.tool-disclosure-summary{border-bottom:1px solid var(--line-soft);}
+  .tool-disclosure[open]>.tool-disclosure-summary::after,.settings-disclosure[open]>.tool-disclosure-summary::after{content:"−";}
+  .disclosure-meta{margin-left:auto;font-size:10.5px;font-weight:500;opacity:.48;letter-spacing:0;text-transform:none;}
+  .advanced-style-panel,.hashtag-panel{margin-bottom:10px;}
+  .advanced-style-controls{padding:12px 14px;}
+  .platform-tools{display:block;padding:0;margin:0 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:none;}
+  .platform-disclosure-body{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 14px;}
+  .platform-control{min-width:190px;}
+  .platform-meter{min-width:160px;}
+  .hashtag-body{padding:12px 14px;}
+  .settings-disclosure{padding:0;}
+  .settings-disclosure>.settings-row{padding:12px 15px;}
+  .settings-disclosure>.settings-action-row{padding:10px 15px;}
+  .settings-disclosure .tool-disclosure-summary{min-height:48px;}
+  .panel{box-shadow:none;}
+  .panel-head{opacity:.78;letter-spacing:.8px;}
+  .preview-body{padding:14px;}
+  .editor-compose-tools{padding:11px 14px 9px;}
+  .editor-compose-caption strong{font-size:12.5px;}
+  .editor-compose-caption span{font-size:10px;}
+  .editor-mini-btn{padding:7px 9px;font-size:10.5px;}
+  .editor-input-shell{padding:0 12px 9px;}
+  textarea#editor{border-radius:12px;min-height:320px;padding:18px;font-size:16.5px;}
+  .editor-foot{padding:9px 13px;}
+  .editor-goal{padding:0 14px 10px;}
+  .settings-grid{gap:12px;}
+  .settings-grid>.ov-panel:not(.settings-disclosure){box-shadow:none;}
+  .activity-item{padding:9px 14px;}
+  .item-card{box-shadow:none;}
+  @media(max-width:900px){
+    .view{padding:16px 16px 36px;}
+    .topbar{padding:11px 16px;}
+    .platform-disclosure-body{align-items:stretch;flex-direction:column;gap:12px;}
+    .platform-control{min-width:0;}
+  }
+  @media(max-width:600px){
+    .sidebar{width:66px;padding:14px 7px;align-items:stretch;}
+    .sb-brand{justify-content:center;padding:4px 0 15px;gap:0;}
+    .sb-brand .bn{font-size:17px;}
+    .sb-brand .en,.nav-item span,.sb-foot{display:none;}
+    .nav-item{justify-content:center;padding:11px 5px;border-left:0;border-radius:10px;}
+    .nav-item.active{box-shadow:inset 0 -2px 0 var(--marigold);}
+    .topbar{gap:8px;padding:10px 12px;}
+    .topbar h1{font-size:16px;}
+    .topbar .sub{font-size:10px;}
+    .tb-actions{gap:4px;}
+    .tb-actions .btn{padding:7px 10px;font-size:11px;}
+    .view{padding:12px 11px 28px;}
+    .toolbar{align-items:flex-start;}
+    .toolbar-primary{gap:5px;}
+    .toolbar .chip{padding:7px 9px;font-size:11px;}
+    .toolbar-more-trigger{padding:7px 9px;font-size:11px;}
+    .toolbar-overflow-content{right:0;max-height:55vh;overflow:auto;}
+    .disclosure-meta{font-size:9px;}
+    .tool-disclosure-summary{padding:10px 11px;min-height:42px;}
+    .editor-compose-tools{gap:8px;}
+    .editor-compose-actions{gap:5px;}
+    .editor-mini-btn{padding:7px 8px;font-size:10px;}
+    textarea#editor{min-height:270px;padding:14px;font-size:16px;}
+    .preview-body{padding:10px;}
+    .panel-head{padding:9px 10px;gap:8px;}
+    .preview-tabs{gap:4px;}
+    .preview-tabs .tab-btn{font-size:10px;padding:4px 7px;}
+    .settings-grid{gap:10px;}
+  }
+
 </style>
 </head>
 <body>
@@ -528,35 +636,41 @@
     <!-- EDITOR -->
     <section class="view" id="view-editor">
       <div class="toolbar" id="toolbar">
-        <span class="chip" data-style="bold"><b>Bold</b></span>
-        <span class="chip" data-style="italic"><i>Italic</i></span>
-        <span class="chip" data-style="boldItalic"><b><i>Bold Italic</i></b></span>
-        <span class="chip" data-style="sans">Sans</span>
-        <span class="chip" data-style="sansBold"><b>Sans Bold</b></span>
-        <span class="chip" data-style="sansItalic"><i>Sans Italic</i></span>
-        <span class="chip" data-style="mono">Monospace</span>
-        <span class="chip" data-style="script">Script</span>
-        <span class="chip" data-style="circled">Circled</span>
-        <span class="chip" data-style="fullwidth">Full Width</span>
-        <span class="chip" data-style="double">Double Struck</span>
-        <span class="chip" data-style="smallCaps">Small Caps</span>
-        <span class="chip" data-style="underline">Underline</span>
-        <span class="chip" data-style="strike"><s>Strike</s></span>
-        <div class="divider"></div>
-        <select class="wrap-select" id="bengaliDeco">
-          <option value="">Bangla decoration…</option>
-          <option value="✦|✦">✦ … ✦</option>
-          <option value="৺|৺">৺ … ৺</option>
-          <option value="『|』">『 … 』</option>
-          <option value="➤ |">➤ …</option>
-          <option value="★|★">★ … ★</option>
-        </select>
-        <div class="divider"></div>
-        <span class="chip decode" id="decodeBtn">Decode to normal</span>
+        <div class="toolbar-primary">
+          <span class="chip" data-style="bold"><b>Bold</b></span>
+          <span class="chip" data-style="italic"><i>Italic</i></span>
+          <span class="chip" data-style="underline">Underline</span>
+          <span class="chip" data-style="strike"><s>Strike</s></span>
+          <span class="chip decode" id="decodeBtn">Decode</span>
+        </div>
+        <details class="toolbar-overflow">
+          <summary class="toolbar-more-trigger"><span class="toolbar-more-icon">＋</span> More styles</summary>
+          <div class="toolbar-overflow-content">
+            <span class="chip" data-style="boldItalic"><b><i>Bold Italic</i></b></span>
+            <span class="chip" data-style="sans">Sans</span>
+            <span class="chip" data-style="sansBold"><b>Sans Bold</b></span>
+            <span class="chip" data-style="sansItalic"><i>Sans Italic</i></span>
+            <span class="chip" data-style="mono">Monospace</span>
+            <span class="chip" data-style="script">Script</span>
+            <span class="chip" data-style="circled">Circled</span>
+            <span class="chip" data-style="fullwidth">Full Width</span>
+            <span class="chip" data-style="double">Double Struck</span>
+            <span class="chip" data-style="smallCaps">Small Caps</span>
+            <div class="divider"></div>
+            <select class="wrap-select" id="bengaliDeco">
+              <option value="">Bangla decoration…</option>
+              <option value="✦|✦">✦ … ✦</option>
+              <option value="৺|৺">৺ … ৺</option>
+              <option value="『|』">『 … 』</option>
+              <option value="➤ |">➤ …</option>
+              <option value="★|★">★ … ★</option>
+            </select>
+          </div>
+        </details>
       </div>
 
-      <div class="advanced-style-panel ov-panel" id="advancedStylePanel">
-        <div class="ov-head"><span>Advanced text styling</span><span>Selection or full post</span></div>
+      <details class="advanced-style-panel ov-panel tool-disclosure" id="advancedStylePanel">
+        <summary class="tool-disclosure-summary"><span>Advanced text styling</span><span class="disclosure-meta">Optional tools</span></summary>
         <div class="advanced-style-controls">
           <select class="wrap-select" id="advancedStyleSelect" aria-label="Choose an advanced text effect">
             <option value="">Choose an effect…</option>
@@ -574,28 +688,31 @@
           <button class="btn accent" id="applyAdvancedStyleBtn" type="button">Apply effect</button>
           <span class="advanced-style-hint" id="advancedStyleHint">Select part of your text first, or leave it unselected to style the whole post. Bengali letters stay readable; case effects apply to Latin letters.</span>
         </div>
-      </div>
+      </details>
 
-      <div class="platform-tools" id="platformTools">
-        <div class="platform-control">
-          <label for="platformSelect">PLATFORM CHARACTER GUIDE</label>
-          <select class="wrap-select" id="platformSelect">
-            <option value="instagram">Instagram caption</option>
-            <option value="x">X post (standard)</option>
-            <option value="linkedin">LinkedIn post</option>
-            <option value="facebook">Facebook post</option>
-            <option value="whatsapp">WhatsApp message</option>
-          </select>
+      <details class="platform-tools ov-panel tool-disclosure" id="platformTools">
+        <summary class="tool-disclosure-summary"><span>Platform character guide</span><span class="disclosure-meta" id="platformSummaryStatus">Instagram · 0 / 2,200</span></summary>
+        <div class="platform-disclosure-body">
+          <div class="platform-control">
+            <label for="platformSelect">PLATFORM CHARACTER GUIDE</label>
+            <select class="wrap-select" id="platformSelect">
+              <option value="instagram">Instagram caption</option>
+              <option value="x">X post (standard)</option>
+              <option value="linkedin">LinkedIn post</option>
+              <option value="facebook">Facebook post</option>
+              <option value="whatsapp">WhatsApp message</option>
+            </select>
+          </div>
+          <div class="platform-meter">
+            <div class="platform-count-row"><strong id="platformCount">0 / 2,200 characters</strong><span id="platformRemaining">2,200 remaining</span></div>
+            <div class="platform-track" id="platformProgressBar" role="progressbar" aria-label="Platform character guide" aria-valuemin="0" aria-valuemax="2200" aria-valuenow="0"><span id="platformProgress"></span></div>
+            <div class="platform-note" id="platformNote">Counts visible characters, including spaces. Platform counting may differ.</div>
+          </div>
         </div>
-        <div class="platform-meter">
-          <div class="platform-count-row"><strong id="platformCount">0 / 2,200 characters</strong><span id="platformRemaining">2,200 remaining</span></div>
-          <div class="platform-track" id="platformProgressBar" role="progressbar" aria-label="Platform character guide" aria-valuemin="0" aria-valuemax="2200" aria-valuenow="0"><span id="platformProgress"></span></div>
-          <div class="platform-note" id="platformNote">Counts visible characters, including spaces. Platform counting may differ.</div>
-        </div>
-      </div>
+      </details>
 
-      <div class="ov-panel hashtag-panel" id="hashtagPanel">
-        <div class="ov-head"><span>Hashtag generator</span><span>Keyword-based · runs locally</span></div>
+      <details class="ov-panel hashtag-panel tool-disclosure" id="hashtagPanel">
+        <summary class="tool-disclosure-summary"><span>Hashtag generator</span><span class="disclosure-meta">Quick tools</span></summary>
         <div class="hashtag-body">
           <div class="hashtag-controls">
             <div class="hashtag-field">
@@ -626,7 +743,7 @@
             <button class="btn ghost" id="insertHashtagsBtn" type="button" disabled>Insert into post</button>
           </div>
         </div>
-      </div>
+      </details>
 
       <div class="studio">
         <div class="panel" id="editorPanel">
@@ -733,8 +850,8 @@
           </div>
         </div>
 
-        <div class="ov-panel">
-          <div class="ov-head"><span>Editor preferences</span><span>Saved on this device</span></div>
+        <details class="ov-panel settings-disclosure">
+          <summary class="tool-disclosure-summary"><span>Editor preferences</span><span class="disclosure-meta">Saved on this device</span></summary>
           <div class="settings-row">
             <div><div class="settings-label">Font size</div><div class="settings-hint">Choose a comfortable writing size</div></div>
             <select class="wrap-select settings-select" id="settingFontSize">
@@ -778,7 +895,7 @@
             <button class="btn ghost" id="settingFocusModeBtn" type="button">Start focus mode</button>
           </div>
           <div class="settings-action-row"><button class="btn ghost" id="resetEditorPrefsBtn" type="button">Reset editor settings</button></div>
-        </div>
+        </details>
 
         <div class="ov-panel">
           <div class="ov-head"><span>Backup &amp; restore</span></div>
@@ -1030,14 +1147,25 @@
   }
   $('toolbar').addEventListener('click', function(e){
     const chip = e.target.closest('.chip[data-style]');
-    if(chip){ runStyleAction(chip.dataset.style); return; }
+    if(chip){
+      runStyleAction(chip.dataset.style);
+      const overflow=e.target.closest('.toolbar-overflow');
+      if(overflow)overflow.open=false;
+      return;
+    }
     if(e.target.id==='decodeBtn'){ runStyleAction('decode'); }
+  });
+  document.addEventListener('click',function(e){
+    const overflow=document.querySelector('.toolbar-overflow');
+    if(overflow&&overflow.open&&!overflow.contains(e.target))overflow.open=false;
   });
   $('bengaliDeco').addEventListener('change', function(e){
     const val = e.target.value; if(!val) return;
     const parts = val.split('|');
     transform(function(t){ return parts[0]+t+parts[1]; });
     e.target.selectedIndex = 0;
+    const overflow=e.target.closest('.toolbar-overflow');
+    if(overflow)overflow.open=false;
   });
 
   /* ================= Modern right-click context menu ================= */
@@ -1993,6 +2121,11 @@
     var isBn = document.documentElement.lang === 'bn';
     var fmt = new Intl.NumberFormat(isBn?'bn-BD':'en-US');
     if(platformCount) platformCount.textContent = fmt.format(count)+' / '+fmt.format(limit)+(isBn?' অক্ষর':' characters');
+    var summaryStatus=document.getElementById('platformSummaryStatus');
+    if(summaryStatus){
+      var selectedOption=platformSelect.options[platformSelect.selectedIndex];
+      summaryStatus.textContent=(selectedOption?selectedOption.textContent:guide.label)+' · '+fmt.format(count)+' / '+fmt.format(limit);
+    }
     if(platformRemaining) platformRemaining.textContent = over
       ? fmt.format(count-limit)+(isBn?' বেশি':' over guide')
       : fmt.format(remaining)+(isBn?' বাকি':' remaining');
@@ -2246,6 +2379,9 @@
     "No usable keywords found":"ব্যবহারযোগ্য কীওয়ার্ড পাওয়া যায়নি",
     "Hashtags copied":"হ্যাশট্যাগ কপি হয়েছে",
     "Hashtags added to your post":"পোস্টে হ্যাশট্যাগ যুক্ত হয়েছে",
+    "More styles":"আরও স্টাইল",
+    "Optional tools":"ঐচ্ছিক টুলস",
+    "Quick tools":"দ্রুত টুলস",
     "More actions":"আরও অ্যাকশন",
     "Compose your post":"আপনার পোস্ট লিখুন",
     "Write, format and preview in one place":"এক জায়গায় লিখুন, সাজান ও প্রিভিউ দেখুন",
