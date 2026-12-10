@@ -396,11 +396,12 @@
   }
 
   /* ---------------- Modern right-click menu ---------------- */
+  #editorPanel .panel-head{opacity:1;}
   .context-menu{position:fixed;z-index:220;width:306px;max-width:calc(100vw - 16px);background:var(--panel);
     border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 55px rgba(0,0,0,.2);padding:9px;
     max-height:min(78vh,650px);overflow:hidden;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-    opacity:0;transform:translateY(5px) scale(.97);pointer-events:none;transform-origin:top left;transition:opacity .14s ease,transform .14s ease;}
-  .context-menu.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
+    opacity:0;visibility:hidden;transform:translateY(5px) scale(.97);pointer-events:none;transform-origin:top left;transition:opacity .14s ease,transform .14s ease;}
+  .context-menu.open{opacity:1;visibility:visible;transform:translateY(0) scale(1);pointer-events:auto;}
   .ctx-head{display:flex;justify-content:space-between;align-items:center;padding:4px 5px 9px;gap:10px;}
   .ctx-head strong{display:block;font-size:13px;letter-spacing:0;text-transform:none;opacity:1;}
   .ctx-head small{display:block;font-size:10px;opacity:.5;margin-top:2px;}
@@ -763,7 +764,7 @@
             <input class="settings-check" id="settingTabIndent" type="checkbox" checked>
           </div>
           <div class="settings-row">
-            <div><div class="settings-label">Daily writing goal</div><div class="settings-hint">Track your progress in the editor</div></div>
+            <div><div class="settings-label">Post word goal</div><div class="settings-hint">Set a target for this post</div></div>
             <input class="settings-number" id="settingWordGoal" type="number" min="25" max="2000" step="25" value="150">
           </div>
           <div class="settings-row">
@@ -2232,6 +2233,7 @@
     "Backup downloaded":"ব্যাকআপ ডাউনলোড হয়েছে",
     "Backup imported":"ব্যাকআপ ইমপোর্ট হয়েছে",
     "Could not read that backup file":"ব্যাকআপ ফাইলটি পড়া যায়নি",
+    "Restored":"পুনরুদ্ধার করা হয়েছে",
     "Template loaded":"টেমপ্লেট লোড হয়েছে",
     "New post":"নতুন পোস্ট",
     "Draft restored":"খসড়া ফিরিয়ে আনা হয়েছে",
@@ -2275,8 +2277,8 @@
     "Keep a local copy on this device as you write":"লেখার সঙ্গে এই ডিভাইসে কপি সংরক্ষণ করুন",
     "Tab key inserts spaces":"Tab চাপলে স্পেস যোগ হবে",
     "Indent text instead of moving to the next control":"পরের কন্ট্রোলে না গিয়ে লেখায় ইনডেন্ট দিন",
-    "Daily writing goal":"দৈনিক লেখার লক্ষ্য",
-    "Track your progress in the editor":"এডিটরে আপনার অগ্রগতি দেখুন",
+    "Post word goal":"এই পোস্টের শব্দ লক্ষ্য",
+    "Set a target for this post":"এই পোস্টের জন্য লক্ষ্য নির্ধারণ করুন",
     "Default platform":"ডিফল্ট প্ল্যাটফর্ম",
     "Preselect this platform in the character guide":"অক্ষর গণনায় এই প্ল্যাটফর্ম আগে থেকে নির্বাচন করুন",
     "Hide distractions and expand the writing area":"মনোযোগ নষ্ট করে এমন অংশ লুকিয়ে লেখার জায়গা বড় করুন",
