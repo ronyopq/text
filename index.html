@@ -855,6 +855,10 @@
   "use strict";
   const $ = (id)=>document.getElementById(id);
   const editor = $('editor');
+  const EDITOR_PREFS_KEY = 'textstudio_editor_preferences';
+  const DEFAULT_EDITOR_PREFS = {fontSize:17,lineHeight:1.7,autoGrow:true,spellcheck:true,autoSave:true,tabIndent:true,wordGoal:150,defaultPlatform:'instagram',focusMode:false};
+  let editorPrefs = Object.assign({},DEFAULT_EDITOR_PREFS);
+  try{ const savedPrefs=JSON.parse(localStorage.getItem(EDITOR_PREFS_KEY)||'{}'); editorPrefs=Object.assign({},DEFAULT_EDITOR_PREFS,savedPrefs); }catch(e){}
 
   /* ================= Unicode style engine ================= */
   function buildRange(upperStart,lowerStart,digitStart,exceptions){
@@ -963,6 +967,16 @@
   editor.addEventListener('beforeinput', function(){ if(burstStart===null) burstStart = editor.value; });
   editor.addEventListener('keydown', function(e){
     const mod = e.ctrlKey || e.metaKey;
+    if(e.key==='Tab' && editorPrefs.tabIndent && !mod && !e.altKey){
+      e.preventDefault();
+      const start=editor.selectionStart,end=editor.selectionEnd;
+      const selected=editor.value.slice(start,end);
+      const insertion=selected?selected.split('\n').map(function(line){return '  '+line;}).join('\n'):'  ';
+      replaceRange(start,end,insertion);
+      editor.setSelectionRange(start+insertion.length,start+insertion.length);
+      lastSel={start+insertion.length,end:start+insertion.length};
+      return;
+    }
     if(mod && e.key.toLowerCase()==='z' && !e.shiftKey){ e.preventDefault(); doUndo(); }
     else if(mod && (e.key.toLowerCase()==='y' || (e.key.toLowerCase()==='z'&&e.shiftKey))){ e.preventDefault(); doRedo(); }
   });
@@ -970,25 +984,31 @@
   $('redoBtn').addEventListener('click', doRedo);
 
   /* ================= Editor helpers ================= */
-  function getSelection(){ return {start:editor.selectionStart, end:editor.selectionEnd}; }
+  function getSelection(){
+    if(ctxMenu&&ctxMenu.classList.contains('open'))return {start:lastSel.start,end:lastSel.end};
+    return {start:editor.selectionStart,end:editor.selectionEnd};
+  }
   function replaceRange(start,end,newText){
     pushUndo();
     const val = editor.value;
     editor.value = val.slice(0,start)+newText+val.slice(end);
     editor.focus();
     editor.setSelectionRange(start,start+newText.length);
+    lastSel={start:start,end:start+newText.length};
     onEditorChange();
   }
   function transform(fn){
-    const {start,end} = getSelection();
+    const selection=getSelection();
+    const start=selection.start,end=selection.end;
     if(end>start){ replaceRange(start,end, fn(editor.value.slice(start,end))); }
     else {
       pushUndo();
-      const s = editor.selectionStart;
+      const caret = selection.start;
       editor.value = fn(editor.value);
       editor.focus();
-      const pos = Math.min(s, editor.value.length);
+      const pos = Math.min(caret, editor.value.length);
       editor.setSelectionRange(pos,pos);
+      lastSel={start:pos,end:pos};
       onEditorChange();
     }
   }
@@ -1138,8 +1158,41 @@
   /* ================= Autosize ================= */
   function autoSize(){
     if(fsMode) return;
+    if(!editorPrefs.autoGrow){editor.style.height='';return;}
     editor.style.height='auto';
     editor.style.height = editor.scrollHeight+'px';
+  }
+  function saveEditorPreferences(){
+    try{localStorage.setItem(EDITOR_PREFS_KEY,JSON.stringify(editorPrefs));}catch(e){}
+  }
+  function applyEditorPreferences(){
+    editor.style.fontSize=(Number(editorPrefs.fontSize)||17)+'px';
+    editor.style.lineHeight=String(Number(editorPrefs.lineHeight)||1.7);
+    editor.spellcheck=!!editorPrefs.spellcheck;
+    editor.style.resize=editorPrefs.autoGrow?'none':'vertical';
+    editor.style.overflowY=editorPrefs.autoGrow?'hidden':'auto';
+    const shell=document.querySelector('.app-shell');
+    if(shell)shell.classList.toggle('focus-mode',!!editorPrefs.focusMode);
+    if($('settingFontSize'))$('settingFontSize').value=String(editorPrefs.fontSize);
+    if($('settingLineHeight'))$('settingLineHeight').value=String(editorPrefs.lineHeight);
+    if($('settingAutoGrow'))$('settingAutoGrow').checked=!!editorPrefs.autoGrow;
+    if($('settingSpellcheck'))$('settingSpellcheck').checked=!!editorPrefs.spellcheck;
+    if($('settingAutoSave'))$('settingAutoSave').checked=!!editorPrefs.autoSave;
+    if($('settingTabIndent'))$('settingTabIndent').checked=!!editorPrefs.tabIndent;
+    if($('settingWordGoal'))$('settingWordGoal').value=String(editorPrefs.wordGoal);
+    if($('settingDefaultPlatform'))$('settingDefaultPlatform').value=editorPrefs.defaultPlatform;
+    if($('platformSelect'))$('platformSelect').value=editorPrefs.defaultPlatform;
+    if($('focusModeBtn'))$('focusModeBtn').textContent=editorPrefs.focusMode?'Exit focus mode':'Focus mode';
+    if($('settingFocusModeBtn'))$('settingFocusModeBtn').textContent=editorPrefs.focusMode?'Exit focus mode':'Start focus mode';
+    if(editorPrefs.autoGrow)autoSize();else editor.style.height='';
+    if(typeof updateWordStats==='function')updateWordStats();
+    if(window.updatePlatformCounter)window.updatePlatformCounter();
+  }
+  function setFocusMode(enabled){
+    editorPrefs.focusMode=!!enabled;
+    saveEditorPreferences();
+    applyEditorPreferences();
+    if(enabled)switchView('editor');
   }
   window.addEventListener('resize', autoSize);
 
@@ -1186,13 +1239,17 @@
   let saveTimer=null, historyTimer=null;
   function onEditorChange(){
     $('charCount').textContent = editor.value.length+' characters';
+    updateWordStats();
     renderPreview(); autoSize();
-    $('saveState').textContent='Editing…'; $('saveState').style.opacity='.65';
+    $('saveState').textContent=editorPrefs.autoSave?'Editing…':'Auto-save off';
+    $('saveState').style.opacity='.72';
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(function(){
-      const ok = store.set('akshor_current', editor.value);
-      $('saveState').textContent = ok ? 'Saved just now' : 'Storage unavailable';
-    },600);
+    if(editorPrefs.autoSave){
+      saveTimer = setTimeout(function(){
+        const ok = store.set('akshor_current', editor.value);
+        $('saveState').textContent = ok ? 'Saved just now' : 'Storage unavailable';
+      },600);
+    }
     clearTimeout(historyTimer);
     historyTimer = setTimeout(function(){
       const last = history[0];
@@ -1385,10 +1442,17 @@
   /* ================= Word count / reading time ================= */
   function updateWordStats(){
     const raw = editor.value.trim();
-    const words = raw ? raw.split(/\s+/).length : 0;
+    const words = raw ? raw.split(/\s+/u).filter(Boolean).length : 0;
     const mins = words ? Math.max(1, Math.round(words/200)) : 0;
-    $('wordCount').textContent = words+' words';
-    $('readTime').textContent = mins ? '~'+mins+' min read' : '';
+    const isBn=document.documentElement.lang==='bn';
+    const fmt=new Intl.NumberFormat(isBn?'bn-BD':'en-US');
+    if($('wordCount'))$('wordCount').textContent=fmt.format(words)+(isBn?' শব্দ':' words');
+    if($('readTime'))$('readTime').textContent=mins?(isBn?'প্রায় '+fmt.format(mins)+' মিনিট পড়া':'~'+fmt.format(mins)+' min read'):'';
+    const goal=Math.max(1,Number(editorPrefs.wordGoal)||150);
+    const percent=Math.min(100,Math.round(words/goal*100));
+    if($('goalProgressLabel'))$('goalProgressLabel').textContent=fmt.format(words)+' / '+fmt.format(goal)+(isBn?' শব্দ':' words');
+    if($('goalProgressPercent'))$('goalProgressPercent').textContent=fmt.format(percent)+'%';
+    if($('goalProgressFill'))$('goalProgressFill').style.width=percent+'%';
   }
 
   /* ================= View switching ================= */
