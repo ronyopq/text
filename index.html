@@ -1147,14 +1147,25 @@
   }
   $('toolbar').addEventListener('click', function(e){
     const chip = e.target.closest('.chip[data-style]');
-    if(chip){ runStyleAction(chip.dataset.style); return; }
+    if(chip){
+      runStyleAction(chip.dataset.style);
+      const overflow=e.target.closest('.toolbar-overflow');
+      if(overflow)overflow.open=false;
+      return;
+    }
     if(e.target.id==='decodeBtn'){ runStyleAction('decode'); }
+  });
+  document.addEventListener('click',function(e){
+    const overflow=document.querySelector('.toolbar-overflow');
+    if(overflow&&overflow.open&&!overflow.contains(e.target))overflow.open=false;
   });
   $('bengaliDeco').addEventListener('change', function(e){
     const val = e.target.value; if(!val) return;
     const parts = val.split('|');
     transform(function(t){ return parts[0]+t+parts[1]; });
     e.target.selectedIndex = 0;
+    const overflow=e.target.closest('.toolbar-overflow');
+    if(overflow)overflow.open=false;
   });
 
   /* ================= Modern right-click context menu ================= */
@@ -2110,6 +2121,11 @@
     var isBn = document.documentElement.lang === 'bn';
     var fmt = new Intl.NumberFormat(isBn?'bn-BD':'en-US');
     if(platformCount) platformCount.textContent = fmt.format(count)+' / '+fmt.format(limit)+(isBn?' অক্ষর':' characters');
+    var summaryStatus=document.getElementById('platformSummaryStatus');
+    if(summaryStatus){
+      var selectedOption=platformSelect.options[platformSelect.selectedIndex];
+      summaryStatus.textContent=(selectedOption?selectedOption.textContent:guide.label)+' · '+fmt.format(count)+' / '+fmt.format(limit);
+    }
     if(platformRemaining) platformRemaining.textContent = over
       ? fmt.format(count-limit)+(isBn?' বেশি':' over guide')
       : fmt.format(remaining)+(isBn?' বাকি':' remaining');
@@ -2363,6 +2379,9 @@
     "No usable keywords found":"ব্যবহারযোগ্য কীওয়ার্ড পাওয়া যায়নি",
     "Hashtags copied":"হ্যাশট্যাগ কপি হয়েছে",
     "Hashtags added to your post":"পোস্টে হ্যাশট্যাগ যুক্ত হয়েছে",
+    "More styles":"আরও স্টাইল",
+    "Optional tools":"ঐচ্ছিক টুলস",
+    "Quick tools":"দ্রুত টুলস",
     "More actions":"আরও অ্যাকশন",
     "Compose your post":"আপনার পোস্ট লিখুন",
     "Write, format and preview in one place":"এক জায়গায় লিখুন, সাজান ও প্রিভিউ দেখুন",
