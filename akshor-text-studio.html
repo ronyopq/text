@@ -1437,7 +1437,7 @@
       let n=0;
       return lines.map(function(line){return line.trim()?(++n)+'. '+line.replace(/^\s*(?:[•*-]|\d+[.)])\s*/,''):'';}).join('\n');
     }
-    if(mode==='quote') return lines.map(function(line){return line.trim()?'❝ '+line:' ';}).join('\n');
+    if(mode==='quote') return lines.map(function(line){return line.trim()?'❝ '+line:'';}).join('\n');
     if(mode==='frame') return lines.map(function(line){return line.trim()?'「 '+line+' 」':line;}).join('\n');
     if(mode==='divider') return lines.join('\n────────────\n');
     if(mode==='clean') return text.replace(/[ \t]+/g,' ').replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
@@ -1862,6 +1862,23 @@
     "Hashtags copied":"হ্যাশট্যাগ কপি হয়েছে",
     "Hashtags added to your post":"পোস্টে হ্যাশট্যাগ যুক্ত হয়েছে",
     "Switch language":"ভাষা পরিবর্তন করুন",
+    "Change language":"ভাষা পরিবর্তন করুন",
+    "Right-click selected text for quick styling":"দ্রুত স্টাইল প্রয়োগ করতে নির্বাচিত লেখায় রাইট-ক্লিক করুন",
+    "e.g. নারী উন্নয়ন, কৃষি, food security":"যেমন: নারী উন্নয়ন, কৃষি, খাদ্য নিরাপত্তা",
+    "লিখুন এখানে… / Write your post here. Select text, then right-click for style options.":"এখানে লিখুন… / লেখা নির্বাচন করে স্টাইল অপশন দেখতে রাইট-ক্লিক করুন।",
+    "e.g. Eid Campaign Post":"যেমন: ঈদ ক্যাম্পেইন পোস্ট",
+    "Choose an advanced text effect":"উন্নত টেক্সট ইফেক্ট বেছে নিন",
+    "Platform character guide":"প্ল্যাটফর্ম অনুযায়ী অক্ষর গণনা",
+    "Convert Latin letters to uppercase.":"ইংরেজি অক্ষর বড় হাতের করুন।",
+    "Convert Latin letters to lowercase.":"ইংরেজি অক্ষর ছোট হাতের করুন।",
+    "Capitalize the first Latin letter of each word.":"প্রতিটি শব্দের প্রথম ইংরেজি অক্ষর বড় করুন।",
+    "Reverse the selected text, keeping emoji together when supported.":"নির্বাচিত লেখার ক্রম উল্টে দিন; সমর্থিত ব্রাউজারে ইমোজি একসঙ্গে থাকবে।",
+    "Turn each non-empty line into a bullet point.":"প্রতিটি খালি নয় এমন লাইন বুলেট তালিকায় রূপান্তর করুন।",
+    "Number each non-empty line.":"প্রতিটি খালি নয় এমন লাইনে নম্বর দিন।",
+    "Add a quote mark to each non-empty line.":"প্রতিটি খালি নয় এমন লাইনে উদ্ধৃতি চিহ্ন যোগ করুন।",
+    "Wrap each non-empty line in decorative brackets.":"প্রতিটি খালি নয় এমন লাইন সাজানো বন্ধনীতে রাখুন।",
+    "Add a decorative divider between lines.":"প্রতিটি লাইনের মাঝে সাজানো বিভাজক যোগ করুন।",
+    "Remove extra spaces and repeated blank lines.":"অতিরিক্ত স্পেস ও একাধিক খালি লাইন সরিয়ে দিন।",
     "Generate Hashtags":"হ্যাশট্যাগ তৈরি করুন"
   };
   var attributeOriginals=new WeakMap();
