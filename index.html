@@ -1030,59 +1030,182 @@
     e.target.selectedIndex = 0;
   });
 
-  /* ================= Right-click context menu ================= */
+  /* ================= Modern right-click context menu ================= */
   const ctxMenu = $('ctxMenu');
+  function ctxRow(action,icon,label,shortcut,disabled){
+    return '<button type="button" class="ctx-item" data-action="'+action+'"'+(disabled?' disabled':'')+'>'+
+      '<span class="ctx-icon">'+icon+'</span><span class="ctx-copy">'+label+'</span>'+
+      (shortcut?'<kbd class="ctx-shortcut">'+shortcut+'</kbd>':'')+'</button>';
+  }
+  function ctxSection(title,items){
+    return '<section class="ctx-section"><div class="ctx-group">'+title+'</div>'+items+'</section>';
+  }
   function buildCtxItems(){
-    let html = '';
-    html += ctxRow('cut','✂','Cut');
-    html += ctxRow('copySel','⧉','Copy');
-    html += '<div class="ctx-sep"></div>';
-    html += '<div class="ctx-label">Style selection</div>';
-    Object.keys(STYLE_LABELS).forEach(function(key){ html += ctxRow(key,'A',STYLE_LABELS[key]); });
-    html += ctxRow('underline','U','Underline');
-    html += ctxRow('strike','S','Strikethrough');
-    html += '<div class="ctx-sep"></div>';
-    html += ctxRow('decode','↺','Decode to normal');
-    html += '<div class="ctx-sep"></div>';
-    html += ctxRow('deco1','✦','Bangla wrap ✦ … ✦');
-    html += ctxRow('deco2','৺','Bangla wrap ৺ … ৺');
-    return html;
+    const selected=lastSel.end>lastSel.start;
+    let html='<div class="ctx-head"><div><strong>Quick text actions</strong><small>'+(selected?'Selected text':'Whole post / cursor')+'</small></div>'+
+      '<button type="button" class="ctx-close" data-close aria-label="Close menu">×</button></div>'+
+      '<div class="ctx-search-wrap"><span>⌕</span><input class="ctx-search" id="ctxSearch" type="search" placeholder="Find an action…" autocomplete="off"></div>'+
+      '<div class="ctx-scroll">';
+    html+=ctxSection('Clipboard & editing',
+      ctxRow('cut','✂','Cut','Ctrl+X',!selected)+
+      ctxRow('copySel','▢','Copy',selected?'Ctrl+C':'Ctrl+C',false)+
+      ctxRow('paste','▣','Paste','Ctrl+V',false)+
+      ctxRow('selectAll','↔','Select all','Ctrl+A',false)+
+      ctxRow('duplicate','⧉','Duplicate selection / line','',false)+
+      ctxRow('clear','⌫','Clear selection / post','',false));
+    let styles='';
+    Object.keys(STYLE_LABELS).forEach(function(key){styles+=ctxRow(key,'A',STYLE_LABELS[key],'',false);});
+    styles+=ctxRow('underline','U','Underline','',false)+ctxRow('strike','S','Strikethrough','',false)+ctxRow('decode','↺','Decode to normal','',false);
+    html+=ctxSection('Font styles',styles);
+    html+=ctxSection('Text layout',
+      ctxRow('uppercase','AA','Uppercase','',false)+
+      ctxRow('lowercase','aa','Lowercase','',false)+
+      ctxRow('titlecase','Aa','Title Case','',false)+
+      ctxRow('bullets','•','Bullet list','',false)+
+      ctxRow('numbered','1.','Numbered list','',false)+
+      ctxRow('quote','❝','Quote lines','',false)+
+      ctxRow('deco1','✦','Bangla wrap ✦ … ✦','',false)+
+      ctxRow('deco2','৺','Bangla wrap ৺ … ৺','',false));
+    return html+'</div>';
   }
-  function ctxRow(action,mark,label){ return '<div class="ctx-item" data-action="'+action+'"><span class="k">'+mark+'</span>'+label+'</div>'; }
-
   function openCtxMenu(x,y){
-    ctxMenu.innerHTML = buildCtxItems();
+    ctxMenu.innerHTML=buildCtxItems();
+    ctxMenu.style.left='0px';ctxMenu.style.top='0px';ctxMenu.style.visibility='hidden';
     ctxMenu.classList.add('open');
-    ctxMenu.style.left='0px'; ctxMenu.style.top='0px';
-    const rect = ctxMenu.getBoundingClientRect();
-    const mx = Math.min(x, window.innerWidth-rect.width-10);
-    const my = Math.min(y, window.innerHeight-rect.height-10);
-    ctxMenu.style.left = Math.max(6,mx)+'px';
-    ctxMenu.style.top = Math.max(6,my)+'px';
+    const rect=ctxMenu.getBoundingClientRect();
+    const left=Math.max(8,Math.min(x,window.innerWidth-rect.width-8));
+    const top=Math.max(8,Math.min(y,window.innerHeight-rect.height-8));
+    ctxMenu.style.left=left+'px';ctxMenu.style.top=top+'px';ctxMenu.style.visibility='';
+    const search=ctxMenu.querySelector('#ctxSearch');
+    if(search)setTimeout(function(){search.focus();},0);
   }
-  function closeCtxMenu(){ ctxMenu.classList.remove('open'); }
-  editor.addEventListener('contextmenu', function(e){
-    e.preventDefault();
-    lastSel = {start:editor.selectionStart, end:editor.selectionEnd};
-    openCtxMenu(e.clientX, e.clientY);
-  });
-  ctxMenu.addEventListener('click', function(e){
-    const item = e.target.closest('.ctx-item'); if(!item) return;
-    const action = item.dataset.action;
+  function closeCtxMenu(){ctxMenu.classList.remove('open');}
+  async function writeClipboardText(value){
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value);return true;}
+    }catch(e){}
+    try{
+      const helper=document.createElement('textarea');
+      helper.value=value;helper.style.position='fixed';helper.style.opacity='0';
+      document.body.appendChild(helper);helper.select();
+      const ok=document.execCommand('copy');helper.remove();return !!ok;
+    }catch(e){return false;}
+  }
+  async function runContextAction(action){
+    const selection=getSelection();
+    const start=selection.start,end=selection.end,hasSelection=end>start;
     if(action==='cut'){
-      const {start,end}=getSelection();
-      if(end>start){ navigator.clipboard.writeText(editor.value.slice(start,end)).catch(function(){}); replaceRange(start,end,''); showToast('Cut'); }
-    } else if(action==='copySel'){
-      const {start,end}=getSelection();
-      const text = end>start ? editor.value.slice(start,end) : editor.value;
-      navigator.clipboard.writeText(text).then(function(){ showToast('Copied'); }).catch(function(){ showToast('Could not copy'); });
-    } else if(action==='deco1'){ transform(function(t){return '✦'+t+'✦';}); }
-    else if(action==='deco2'){ transform(function(t){return '৺'+t+'৺';}); }
-    else { runStyleAction(action); }
+      if(!hasSelection)return;
+      const value=editor.value.slice(start,end);
+      await writeClipboardText(value);
+      replaceRange(start,end,'');showToast('Cut','ok');
+    }else if(action==='copySel'){
+      const value=hasSelection?editor.value.slice(start,end):editor.value;
+      if(!value){showToast('Nothing to copy yet');return;}
+      showToast(await writeClipboardText(value)?'Copied to clipboard':'Could not copy — please copy manually','ok');
+    }else if(action==='paste'){
+      try{
+        if(!navigator.clipboard||!navigator.clipboard.readText)throw new Error('Clipboard read unavailable');
+        const value=await navigator.clipboard.readText();
+        if(value)replaceRange(start,end,value);
+        else showToast('Clipboard is empty');
+      }catch(e){showToast('Paste permission unavailable. Use Ctrl+V.','err');}
+    }else if(action==='selectAll'){
+      editor.focus();editor.select();lastSel={start:0,end:editor.value.length};closeCtxMenu();return;
+    }else if(action==='clear'){
+      if(!editor.value)return;
+      if(hasSelection)replaceRange(start,end,'');
+      else{
+        const ok=await confirmDialog('This will clear the entire text in the editor.','Clear the post?');
+        if(ok)replaceRange(0,editor.value.length,'');
+      }
+    }else if(action==='duplicate'){
+      let a=start,b=end;
+      if(!hasSelection){
+        const caret=editor.selectionStart;
+        a=editor.value.lastIndexOf('\n',Math.max(0,caret-1))+1;
+        const next=editor.value.indexOf('\n',caret);
+        b=next<0?editor.value.length:next;
+      }
+      const chunk=editor.value.slice(a,b);
+      if(chunk)replaceRange(b,b,'\n'+chunk);
+    }else if(action==='deco1'){
+      transform(function(t){return '✦'+t+'✦';});
+    }else if(action==='deco2'){
+      transform(function(t){return '৺'+t+'৺';});
+    }else if(['uppercase','lowercase','titlecase','bullets','numbered','quote'].includes(action)){
+      transform(function(t){return applyAdvancedTransform(t,action);});
+    }else{
+      runStyleAction(action);
+    }
     closeCtxMenu();
+  }
+  editor.addEventListener('contextmenu',function(e){
+    e.preventDefault();
+    lastSel={start:editor.selectionStart,end:editor.selectionEnd};
+    openCtxMenu(e.clientX,e.clientY);
   });
-  document.addEventListener('click', function(e){ if(!ctxMenu.contains(e.target)) closeCtxMenu(); });
-  document.addEventListener('scroll', closeCtxMenu, true);
+  ctxMenu.addEventListener('click',async function(e){
+    if(e.target.closest('[data-close]')){closeCtxMenu();editor.focus();return;}
+    const item=e.target.closest('.ctx-item');
+    if(!item||item.disabled)return;
+    await runContextAction(item.dataset.action);
+  });
+  ctxMenu.addEventListener('input',function(e){
+    if(e.target.id!=='ctxSearch')return;
+    const query=e.target.value.trim().toLocaleLowerCase();
+    let any=false;
+    ctxMenu.querySelectorAll('.ctx-section').forEach(function(section){
+      let sectionVisible=false;
+      section.querySelectorAll('.ctx-item').forEach(function(item){
+        const visible=!query||item.textContent.toLocaleLowerCase().includes(query);
+        item.style.display=visible?'':'none';
+        if(visible)sectionVisible=true;
+      });
+      section.style.display=sectionVisible?'':'none';
+      if(sectionVisible)any=true;
+    });
+    let empty=ctxMenu.querySelector('.ctx-empty');
+    if(!any&&!empty){empty=document.createElement('div');empty.className='ctx-empty';empty.textContent='No actions found';ctxMenu.querySelector('.ctx-scroll').appendChild(empty);}
+    if(any&&empty)empty.remove();
+  });
+  ctxMenu.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){e.preventDefault();closeCtxMenu();editor.focus();return;}
+    const items=Array.from(ctxMenu.querySelectorAll('.ctx-item:not(:disabled)')).filter(function(item){return item.offsetParent!==null;});
+    if(!items.length)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      const current=items.indexOf(document.activeElement);
+      const next=e.key==='ArrowDown'?(current+1)%items.length:(current<=0?items.length-1:current-1);
+      items[next].focus();
+    }else if(e.key==='Enter'&&e.target.id==='ctxSearch'){
+      e.preventDefault();items[0].click();
+    }
+  });
+  document.addEventListener('click',function(e){if(!ctxMenu.contains(e.target))closeCtxMenu();});
+  document.addEventListener('scroll',closeCtxMenu,true);
+
+  /* ================= Editor quick actions ================= */
+  $('selectAllBtn').addEventListener('click',function(){
+    editor.focus();editor.select();lastSel={start:0,end:editor.value.length};
+  });
+  $('downloadTextBtn').addEventListener('click',function(){
+    if(!editor.value.trim()){showToast('Nothing to download yet');return;}
+    const blob=new Blob([editor.value],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download='text-studio-post-'+new Date().toISOString().slice(0,10)+'.txt';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    showToast('Text file downloaded','ok');
+  });
+  $('clearEditorBtn').addEventListener('click',async function(){
+    if(!editor.value)return;
+    const ok=await confirmDialog('This will clear the entire text in the editor.','Clear the post?');
+    if(ok){replaceRange(0,editor.value.length,'');editor.focus();}
+  });
+  $('focusModeBtn').addEventListener('click',function(){setFocusMode(!editorPrefs.focusMode);});
+
 
   /* ================= Emoji popover ================= */
   const EMOJI_CATS = [
