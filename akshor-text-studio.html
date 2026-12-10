@@ -320,6 +320,34 @@
     .preview-tabs .tab-btn{padding:4px 9px;}
   }
 
+
+  /* ---------------- Language, hashtag and advanced styling tools ---------------- */
+  .language-toggle{min-width:58px;justify-content:center;font-weight:800;letter-spacing:.2px;}
+  .advanced-style-panel,.hashtag-panel{margin-bottom:14px;overflow:hidden;}
+  .advanced-style-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:13px 14px;}
+  .advanced-style-controls select{min-width:210px;max-width:100%;}
+  .advanced-style-hint{font-size:11px;opacity:.58;line-height:1.45;flex:1;min-width:170px;}
+  .hashtag-body{padding:14px;}
+  .hashtag-controls{display:grid;grid-template-columns:minmax(180px,1fr) 145px 100px auto;gap:8px;align-items:end;}
+  .hashtag-field{display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .hashtag-field label{font-size:10px;letter-spacing:1px;font-weight:800;opacity:.55;}
+  .hashtag-input{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--panel-soft);color:var(--ink);font:inherit;font-size:13px;}
+  .hashtag-output{min-height:54px;margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:10px;background:var(--panel-soft);
+    font-size:14px;line-height:1.8;overflow-wrap:anywhere;white-space:pre-wrap;}
+  .hashtag-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .hashtag-actions .btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none;}
+  @media(max-width:760px){
+    .hashtag-controls{grid-template-columns:1fr 1fr;}
+    .hashtag-controls .hashtag-field:first-child{grid-column:1/-1;}
+    .hashtag-controls #generateHashtagsBtn{width:100%;justify-content:center;}
+  }
+  @media(max-width:520px){
+    .advanced-style-controls{align-items:stretch;flex-direction:column;}
+    .advanced-style-controls select,.advanced-style-controls button{width:100%;max-width:none;}
+    .hashtag-controls{grid-template-columns:1fr;}
+    .hashtag-controls .hashtag-field:first-child{grid-column:auto;}
+  }
+
 </style>
 </head>
 <body>
@@ -386,6 +414,7 @@
         <button class="btn ghost danger" id="clearHistoryBtn">Clear history</button>
       </div>
       <div class="tb-actions" id="tbGeneric" style="display:none;"></div>
+      <button class="btn ghost language-toggle" id="langToggle" type="button" title="Switch language">বাংলা</button>
       <button class="btn ghost" id="installBtn" style="display:none;" type="button">Install app</button>
       <button class="icon-btn" id="cmdkBtn" title="Search &amp; commands (Ctrl+K)">
         <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -426,6 +455,8 @@
         <span class="chip" data-style="script">Script</span>
         <span class="chip" data-style="circled">Circled</span>
         <span class="chip" data-style="fullwidth">Full Width</span>
+        <span class="chip" data-style="double">Double Struck</span>
+        <span class="chip" data-style="smallCaps">Small Caps</span>
         <span class="chip" data-style="underline">Underline</span>
         <span class="chip" data-style="strike"><s>Strike</s></span>
         <div class="divider"></div>
@@ -439,6 +470,27 @@
         </select>
         <div class="divider"></div>
         <span class="chip decode" id="decodeBtn">Decode to normal</span>
+      </div>
+
+      <div class="advanced-style-panel ov-panel" id="advancedStylePanel">
+        <div class="ov-head"><span>Advanced text styling</span><span>Selection or full post</span></div>
+        <div class="advanced-style-controls">
+          <select class="wrap-select" id="advancedStyleSelect" aria-label="Choose an advanced text effect">
+            <option value="">Choose an effect…</option>
+            <option value="uppercase">UPPERCASE</option>
+            <option value="lowercase">lowercase</option>
+            <option value="titlecase">Title Case</option>
+            <option value="reverse">Reverse text</option>
+            <option value="bullets">Bullet list</option>
+            <option value="numbered">Numbered list</option>
+            <option value="quote">Quote lines</option>
+            <option value="frame">Decorative frame</option>
+            <option value="divider">Add line dividers</option>
+            <option value="clean">Clean spacing</option>
+          </select>
+          <button class="btn accent" id="applyAdvancedStyleBtn" type="button">Apply effect</button>
+          <span class="advanced-style-hint" id="advancedStyleHint">Select part of your text first, or leave it unselected to style the whole post. Bengali letters stay readable; case effects apply to Latin letters.</span>
+        </div>
       </div>
 
       <div class="platform-tools" id="platformTools">
@@ -456,6 +508,40 @@
           <div class="platform-count-row"><strong id="platformCount">0 / 2,200 characters</strong><span id="platformRemaining">2,200 remaining</span></div>
           <div class="platform-track" id="platformProgressBar" role="progressbar" aria-label="Platform character guide" aria-valuemin="0" aria-valuemax="2200" aria-valuenow="0"><span id="platformProgress"></span></div>
           <div class="platform-note" id="platformNote">Counts visible characters, including spaces. Platform counting may differ.</div>
+        </div>
+      </div>
+
+      <div class="ov-panel hashtag-panel" id="hashtagPanel">
+        <div class="ov-head"><span>Hashtag generator</span><span>Keyword-based · runs locally</span></div>
+        <div class="hashtag-body">
+          <div class="hashtag-controls">
+            <div class="hashtag-field">
+              <label for="hashtagTopic">TOPIC OR KEYWORDS</label>
+              <input class="hashtag-input" id="hashtagTopic" type="text" placeholder="e.g. নারী উন্নয়ন, কৃষি, food security" autocomplete="off">
+            </div>
+            <div class="hashtag-field">
+              <label for="hashtagLanguage">TAG LANGUAGE</label>
+              <select class="wrap-select" id="hashtagLanguage">
+                <option value="auto">Auto detect</option>
+                <option value="bn">বাংলা</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div class="hashtag-field">
+              <label for="hashtagLimit">NUMBER OF TAGS</label>
+              <select class="wrap-select" id="hashtagLimit">
+                <option value="5">5 tags</option>
+                <option value="10" selected>10 tags</option>
+                <option value="15">15 tags</option>
+              </select>
+            </div>
+            <button class="btn accent" id="generateHashtagsBtn" type="button">Generate</button>
+          </div>
+          <div class="hashtag-output" id="hashtagResult" aria-live="polite">Your suggested hashtags will appear here.</div>
+          <div class="hashtag-actions">
+            <button class="btn ghost" id="copyHashtagsBtn" type="button" disabled>Copy hashtags</button>
+            <button class="btn ghost" id="insertHashtagsBtn" type="button" disabled>Insert into post</button>
+          </div>
         </div>
       </div>
 
@@ -663,10 +749,16 @@
         if(c>=97&&c<=122) return String.fromCodePoint(0xFF41+(c-97));
         if(c>=48&&c<=57) return String.fromCodePoint(0xFF10+(c-48));
         if(ch===' ') return '\u3000';
-        return null;}}
+        return null;}},
+    double:{fn:buildRange(0x1D538,0x1D552,0x1D7D8,{C:'\u2102',H:'\u210D',N:'\u2115',P:'\u2119',Q:'\u211A',R:'\u211D',Z:'\u2124'})},
+    smallCaps:{fn:function(ch){
+      const map={a:'\u1D00',b:'\u0299',c:'\u1D04',d:'\u1D05',e:'\u1D07',f:'\uA730',g:'\u0262',h:'\u029C',i:'\u026A',j:'\u1D0A',k:'\u1D0B',l:'\u029F',m:'\u1D0D',n:'\u0274',o:'\u1D0F',p:'\u1D18',r:'\u0280',s:'\uA731',t:'\u1D1B',u:'\u1D1C',v:'\u1D20',w:'\u1D21',y:'\u028F',z:'\u1D22'};
+      return map[ch]||null;
+    }}
   };
   const STYLE_LABELS = {bold:'Bold',italic:'Italic',boldItalic:'Bold Italic',sans:'Sans',sansBold:'Sans Bold',
-    sansItalic:'Sans Italic',mono:'Monospace',script:'Script',circled:'Circled',fullwidth:'Full Width'};
+    sansItalic:'Sans Italic',mono:'Monospace',script:'Script',circled:'Circled',fullwidth:'Full Width',
+    double:'Double Struck',smallCaps:'Small Caps'};
 
   function applyStyle(text,key){let out='';for(const ch of text){const m=STYLES[key].fn(ch);out+=(m!==null&&m!==undefined)?m:ch;}return out;}
   function applyUnderline(text){let out='';for(const ch of text){out+=ch;if(ch!=='\n')out+='\u0332';}return out;}
@@ -1323,6 +1415,145 @@
     if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); if(cmdk.classList.contains('open')) closeCmdk(); else openCmdk(); }
   });
 
+
+  /* ================= Advanced text effects ================= */
+  function applyAdvancedTransform(text,mode){
+    const lines = text.split(/\r?\n/);
+    if(mode==='uppercase') return text.toLocaleUpperCase();
+    if(mode==='lowercase') return text.toLocaleLowerCase();
+    if(mode==='titlecase') return text.toLocaleLowerCase().replace(/(^|[\s([{—–-])([a-z])/g,function(_,prefix,letter){return prefix+letter.toLocaleUpperCase();});
+    if(mode==='reverse'){
+      let parts;
+      try{
+        if(window.Intl && Intl.Segmenter){
+          const segmenter = new Intl.Segmenter(undefined,{granularity:'grapheme'});
+          parts = Array.from(segmenter.segment(text),function(item){return item.segment;});
+        } else parts = Array.from(text);
+      }catch(e){ parts = Array.from(text); }
+      return parts.reverse().join('');
+    }
+    if(mode==='bullets') return lines.map(function(line){return line.trim()?'• '+line.replace(/^\s*(?:[•*-]|\d+[.)])\s*/,''):'';}).join('\n');
+    if(mode==='numbered'){
+      let n=0;
+      return lines.map(function(line){return line.trim()?(++n)+'. '+line.replace(/^\s*(?:[•*-]|\d+[.)])\s*/,''):'';}).join('\n');
+    }
+    if(mode==='quote') return lines.map(function(line){return line.trim()?'❝ '+line:' ';}).join('\n');
+    if(mode==='frame') return lines.map(function(line){return line.trim()?'「 '+line+' 」':line;}).join('\n');
+    if(mode==='divider') return lines.join('\n────────────\n');
+    if(mode==='clean') return text.replace(/[ \t]+/g,' ').replace(/\n[ \t]+/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+    return text;
+  }
+  $('applyAdvancedStyleBtn').addEventListener('click',function(){
+    const mode=$('advancedStyleSelect').value;
+    if(!mode){showToast('Choose an effect first');return;}
+    if(!editor.value){showToast('Write something first');return;}
+    transform(function(value){return applyAdvancedTransform(value,mode);});
+    showToast('Advanced style applied','ok');
+    logActivity('Applied advanced text styling');
+  });
+  $('advancedStyleSelect').addEventListener('change',function(){
+    const labels={
+      uppercase:'Convert Latin letters to uppercase.',
+      lowercase:'Convert Latin letters to lowercase.',
+      titlecase:'Capitalize the first Latin letter of each word.',
+      reverse:'Reverse the selected text, keeping emoji together when supported.',
+      bullets:'Turn each non-empty line into a bullet point.',
+      numbered:'Number each non-empty line.',
+      quote:'Add a quote mark to each non-empty line.',
+      frame:'Wrap each non-empty line in decorative brackets.',
+      divider:'Add a decorative divider between lines.',
+      clean:'Remove extra spaces and repeated blank lines.'
+    };
+    $('advancedStyleHint').textContent=labels[this.value]||'Select part of your text first, or leave it unselected to style the whole post. Bengali letters stay readable; case effects apply to Latin letters.';
+  });
+
+  /* ================= Local hashtag generator ================= */
+  let generatedHashtags=[];
+  function cleanHashtag(value){
+    let cleaned='';
+    try{cleaned=value.replace(/^#+/,'').replace(/\s+/g,'').replace(/[^\p{L}\p{M}\p{N}_]/gu,'');}
+    catch(e){cleaned=value.replace(/^#+/,'').replace(/\s+/g,'').replace(/[^A-Za-z0-9_\u0980-\u09FF]/g,'');}
+    return cleaned;
+  }
+  function generateHashtagList(topic,language,limit){
+    const detected=/[\u0980-\u09FF]/.test(topic)?'bn':'en';
+    const lang=language==='auto'?detected:language;
+    const candidates=[];
+    const seen=new Set();
+    function add(value){
+      const cleaned=cleanHashtag(value);
+      if(cleaned.length>1){
+        const key=cleaned.toLocaleLowerCase();
+        if(!seen.has(key)){seen.add(key);candidates.push('#'+cleaned);}
+      }
+    }
+    topic.split(/[,\n;|]+/).map(function(part){return part.trim();}).filter(Boolean).forEach(function(phrase){
+      add(phrase);
+      phrase.split(/\s+/).forEach(add);
+    });
+    const source=topic.toLocaleLowerCase();
+    const rules=[
+      {terms:['নারী','women','gender','মহিলা'],bn:['নারীক্ষমতায়ন','নারীঅধিকার','সমতাভিত্তিকসমাজ'],en:['WomenEmpowerment','GenderEquality','WomensRights']},
+      {terms:['কৃষি','কৃষক','agriculture','farmer'],bn:['কৃষকেরঅধিকার','টেকসইকৃষি','কৃষিব্যবস্থা'],en:['FarmersRights','SustainableAgriculture','Agroecology']},
+      {terms:['খাদ্য','পুষ্টি','food','nutrition'],bn:['খাদ্যনিরাপত্তা','পুষ্টি','সবারজন্যখাদ্য'],en:['FoodSecurity','Nutrition','RightToFood']},
+      {terms:['জলবায়ু','পরিবেশ','climate','environment'],bn:['জলবায়ুকর্ম','পরিবেশসুরক্ষা','জলবায়ুন্যায়বিচার'],en:['ClimateAction','ClimateJustice','Sustainability']},
+      {terms:['যুব','তরুণ','youth'],bn:['যুবউন্নয়ন','তরুণনেতৃত্ব','যুবক্ষমতায়ন'],en:['YouthEmpowerment','YoungLeaders','YouthDevelopment']},
+      {terms:['শিক্ষা','education','শিক্ষার্থী','student'],bn:['সবারজন্যশিক্ষা','শিক্ষারঅধিকার','শিক্ষাউন্নয়ন'],en:['EducationForAll','Learning','Education']},
+      {terms:['স্বাস্থ্য','health','চিকিৎসা'],bn:['জনস্বাস্থ্য','স্বাস্থ্যসেবা','সুস্থজীবন'],en:['PublicHealth','Healthcare','Wellbeing']},
+      {terms:['বাংলাদেশ','bangladesh'],bn:['বাংলাদেশ','বাংলারমানুষ','বাংলাদেশআমার'],en:['Bangladesh','Bangla','MadeInBangladesh']},
+      {terms:['উন্নয়ন','development','সমাজ','community'],bn:['সামাজিকউন্নয়ন','সমাজপরিবর্তন','কমিউনিটিউন্নয়ন'],en:['CommunityDevelopment','SocialImpact','PositiveChange']}
+    ];
+    rules.forEach(function(rule){
+      if(rule.terms.some(function(term){return source.indexOf(term)!==-1;})){
+        (lang==='bn'?rule.bn:rule.en).forEach(add);
+      }
+    });
+    (lang==='bn'?['সচেতনতা','ইতিবাচকপরিবর্তন','বাংলাদেশ']:['Awareness','Community','PositiveChange']).forEach(add);
+    return candidates.slice(0,limit);
+  }
+  function renderHashtags(){
+    const output=$('hashtagResult');
+    output.textContent=generatedHashtags.length?generatedHashtags.join('  '):'Your suggested hashtags will appear here.';
+    $('copyHashtagsBtn').disabled=!generatedHashtags.length;
+    $('insertHashtagsBtn').disabled=!generatedHashtags.length;
+  }
+  function createHashtags(){
+    const topic=$('hashtagTopic').value.trim();
+    if(!topic){showToast('Enter a topic or a few keywords first');$('hashtagTopic').focus();return;}
+    generatedHashtags=generateHashtagList(topic,$('hashtagLanguage').value,parseInt($('hashtagLimit').value,10)||10);
+    renderHashtags();
+    if(generatedHashtags.length){showToast('Hashtags generated','ok');logActivity('Generated hashtags for "'+topic.slice(0,35)+'"');}
+    else showToast('No usable keywords found','err');
+  }
+  $('generateHashtagsBtn').addEventListener('click',createHashtags);
+  $('hashtagTopic').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();createHashtags();}});
+  async function copyGeneratedHashtags(){
+    if(!generatedHashtags.length)return;
+    const text=generatedHashtags.join(' ');
+    try{await navigator.clipboard.writeText(text);}
+    catch(e){
+      const helper=document.createElement('textarea');
+      helper.value=text;helper.style.position='fixed';helper.style.opacity='0';
+      document.body.appendChild(helper);helper.select();
+      try{document.execCommand('copy');}catch(err){}
+      helper.remove();
+    }
+    showToast('Hashtags copied','ok');
+  }
+  $('copyHashtagsBtn').addEventListener('click',copyGeneratedHashtags);
+  $('insertHashtagsBtn').addEventListener('click',function(){
+    if(!generatedHashtags.length)return;
+    const base=editor.value;
+    const separator=base.trim()?( /\n\s*$/.test(base)?'':'\n\n'):'';
+    pushUndo();
+    editor.value=base+separator+generatedHashtags.join(' ');
+    editor.focus();
+    editor.setSelectionRange(editor.value.length,editor.value.length);
+    onEditorChange();
+    showToast('Hashtags added to your post','ok');
+    logActivity('Inserted generated hashtags');
+  });
+
   /* ================= Init ================= */
   (function restore(){
     const saved = store.get('akshor_current', '');
@@ -1348,11 +1579,11 @@
   var progressBar = document.getElementById('platformProgressBar');
   var numberFormat = new Intl.NumberFormat();
   var platformGuides = {
-    instagram: {label:'Instagram',limit:2200,note:'Caption guide: up to 2,200 characters, including spaces and hashtags.'},
-    x: {label:'X',limit:280,note:'Standard post guide: 280 characters. URLs and some characters may be counted differently.'},
-    linkedin: {label:'LinkedIn',limit:3000,note:'Post guide: up to 3,000 characters.'},
-    facebook: {label:'Facebook',limit:63206,note:'Approximate post maximum. Platform limits and counting rules may change.'},
-    whatsapp: {label:'WhatsApp',limit:65536,note:'Approximate message text maximum. Client behavior may vary.'}
+    instagram: {label:'Instagram',limit:2200,note:'Caption guide: up to 2,200 characters, including spaces and hashtags.',noteBn:'ক্যাপশন নির্দেশিকা: স্পেস ও হ্যাশট্যাগসহ সর্বোচ্চ ২,২০০ অক্ষর।'},
+    x: {label:'X',limit:280,note:'Standard post guide: 280 characters. URLs and some characters may be counted differently.',noteBn:'সাধারণ পোস্ট নির্দেশিকা: ২৮০ অক্ষর। URL ও কিছু চিহ্ন ভিন্নভাবে গণনা হতে পারে।'},
+    linkedin: {label:'LinkedIn',limit:3000,note:'Post guide: up to 3,000 characters.',noteBn:'পোস্ট নির্দেশিকা: সর্বোচ্চ ৩,০০০ অক্ষর।'},
+    facebook: {label:'Facebook',limit:63206,note:'Approximate post maximum. Platform limits and counting rules may change.',noteBn:'আনুমানিক পোস্ট সীমা। প্ল্যাটফর্মের নিয়ম পরিবর্তিত হতে পারে।'},
+    whatsapp: {label:'WhatsApp',limit:65536,note:'Approximate message text maximum. Client behavior may vary.',noteBn:'আনুমানিক বার্তা সীমা। অ্যাপভেদে আচরণ ভিন্ন হতে পারে।'}
   };
   var segmenter = null;
   try {
@@ -1375,9 +1606,13 @@
     var limit = guide.limit;
     var over = count > limit;
     var remaining = Math.max(0,limit-count);
-    if(platformCount) platformCount.textContent = numberFormat.format(count)+' / '+numberFormat.format(limit)+' characters';
-    if(platformRemaining) platformRemaining.textContent = over ? numberFormat.format(count-limit)+' over guide' : numberFormat.format(remaining)+' remaining';
-    if(platformNote) platformNote.textContent = guide.note+' Count: '+numberFormat.format(count)+' characters · '+numberFormat.format(words)+' words. This is a guide, not a platform validator.';
+    var isBn = document.documentElement.lang === 'bn';
+    var fmt = new Intl.NumberFormat(isBn?'bn-BD':'en-US');
+    if(platformCount) platformCount.textContent = fmt.format(count)+' / '+fmt.format(limit)+(isBn?' অক্ষর':' characters');
+    if(platformRemaining) platformRemaining.textContent = over
+      ? fmt.format(count-limit)+(isBn?' বেশি':' over guide')
+      : fmt.format(remaining)+(isBn?' বাকি':' remaining');
+    if(platformNote) platformNote.textContent = (isBn?guide.noteBn:guide.note)+' '+(isBn?'গণনা: ':'Count: ')+fmt.format(count)+(isBn?' অক্ষর · ':' characters · ')+fmt.format(words)+(isBn?' শব্দ। এটি একটি নির্দেশিকা, প্ল্যাটফর্মের চূড়ান্ত যাচাই নয়।':' words. This is a guide, not a platform validator.');
     if(progress) {
       progress.style.width = Math.min(100,(count/limit)*100)+'%';
       progress.classList.toggle('over',over);
@@ -1385,10 +1620,10 @@
     if(progressBar) {
       progressBar.setAttribute('aria-valuemax',String(limit));
       progressBar.setAttribute('aria-valuenow',String(Math.min(count,limit)));
-      progressBar.setAttribute('aria-valuetext',numberFormat.format(count)+' of '+numberFormat.format(limit)+' characters');
+      progressBar.setAttribute('aria-valuetext',fmt.format(count)+(isBn?' এর মধ্যে ':' of ')+fmt.format(limit)+(isBn?' অক্ষর':' characters'));
     }
     var charCount = document.getElementById('charCount');
-    if(charCount) charCount.textContent = numberFormat.format(count)+' characters · '+numberFormat.format(words)+' words';
+    if(charCount) charCount.textContent = fmt.format(count)+(isBn?' অক্ষর · ':' characters · ')+fmt.format(words)+(isBn?' শব্দ':' words');
   }
   function updateExtraPreviews(){
     if(!editor) return;
@@ -1436,6 +1671,265 @@
       navigator.serviceWorker.register('./sw.js').catch(function(){});
     });
   }
+})();
+</script>
+
+
+<script>
+(function(){
+  'use strict';
+  var button=document.getElementById('langToggle');
+  if(!button)return;
+  var translations={
+    "Overview":"সারসংক্ষেপ",
+    "A quick look at your workspace":"আপনার কাজের সংক্ষিপ্ত চিত্র",
+    "New post":"নতুন পোস্ট",
+    "Editor":"এডিটর",
+    "Style, preview and prepare your post":"লেখা সাজান, প্রিভিউ দেখুন এবং পোস্ট প্রস্তুত করুন",
+    "History":"ইতিহাস",
+    "Automatic snapshots of your recent edits":"আপনার সাম্প্রতিক সম্পাদনার স্বয়ংক্রিয় সংরক্ষণ",
+    "Drafts":"খসড়া",
+    "Posts you've saved to finish later":"পরে সম্পন্ন করার জন্য সংরক্ষিত পোস্ট",
+    "Templates":"টেমপ্লেট",
+    "Reusable starting points for common posts":"সাধারণ পোস্টের জন্য প্রস্তুত নমুনা",
+    "Settings":"সেটিংস",
+    "Appearance, backup and shortcuts":"চেহারা, ব্যাকআপ ও শর্টকাট",
+    "All data stays on this device. No account, no server.":"সব তথ্য এই ডিভাইসেই থাকে। কোনো অ্যাকাউন্ট বা সার্ভার প্রয়োজন নেই।",
+    "Undo (Ctrl+Z)":"পূর্বাবস্থায় (Ctrl+Z)",
+    "Redo (Ctrl+Y)":"পুনরায় (Ctrl+Y)",
+    "Add emoji":"ইমোজি যোগ করুন",
+    "Full screen":"পূর্ণ পর্দা",
+    "Save draft":"খসড়া সংরক্ষণ",
+    "Copy text":"লেখা কপি",
+    "Clear history":"ইতিহাস মুছুন",
+    "Search & commands (Ctrl+K)":"খুঁজুন ও কমান্ড (Ctrl+K)",
+    "Toggle theme":"থিম পরিবর্তন",
+    "Install app":"অ্যাপ ইনস্টল",
+    "Saved drafts":"সংরক্ষিত খসড়া",
+    "History versions":"ইতিহাসের সংস্করণ",
+    "Characters in editor":"এডিটরের অক্ষর",
+    "Copy actions":"কপি করার সংখ্যা",
+    "Recent activity":"সাম্প্রতিক কার্যক্রম",
+    "Open editor":"এডিটর খুলুন",
+    "Browse templates":"টেমপ্লেট দেখুন",
+    "Bold":"বোল্ড",
+    "Italic":"ইটালিক",
+    "Bold Italic":"বোল্ড ইটালিক",
+    "Sans":"স্যান্স",
+    "Sans Bold":"স্যান্স বোল্ড",
+    "Sans Italic":"স্যান্স ইটালিক",
+    "Monospace":"মনোস্পেস",
+    "Script":"স্ক্রিপ্ট",
+    "Circled":"বৃত্তাকার",
+    "Full Width":"ফুল উইডথ",
+    "Double Struck":"ডাবল স্ট্রাক",
+    "Small Caps":"ছোট ক্যাপস",
+    "Underline":"আন্ডারলাইন",
+    "Strike":"স্ট্রাইক",
+    "Bangla decoration…":"বাংলা সাজসজ্জা…",
+    "Decode to normal":"স্বাভাবিক লেখায় ফেরান",
+    "Advanced text styling":"উন্নত টেক্সট স্টাইলিং",
+    "Selection or full post":"নির্বাচিত অংশ অথবা পুরো পোস্ট",
+    "Choose an effect…":"একটি ইফেক্ট বেছে নিন…",
+    "UPPERCASE":"বড় হাতের অক্ষর",
+    "lowercase":"ছোট হাতের অক্ষর",
+    "Title Case":"প্রতিটি শব্দের প্রথম অক্ষর বড়",
+    "Reverse text":"উল্টো লেখা",
+    "Bullet list":"বুলেট তালিকা",
+    "Numbered list":"নম্বরযুক্ত তালিকা",
+    "Quote lines":"উদ্ধৃতি স্টাইল",
+    "Decorative frame":"সাজানো বন্ধনী",
+    "Add line dividers":"লাইন বিভাজক যোগ",
+    "Clean spacing":"অতিরিক্ত ফাঁকা দূর করুন",
+    "Apply effect":"প্রয়োগ করুন",
+    "Select part of your text first, or leave it unselected to style the whole post. Bengali letters stay readable; case effects apply to Latin letters.":"লেখার অংশ নির্বাচন করুন, অথবা কিছু নির্বাচন না করলে পুরো লেখায় ইফেক্ট প্রয়োগ হবে। বাংলা অক্ষর অপরিবর্তিত থাকবে; বড়-ছোট হাতের পরিবর্তন ইংরেজি অক্ষরে কাজ করবে।",
+    "PLATFORM CHARACTER GUIDE":"প্ল্যাটফর্ম অনুযায়ী অক্ষর গণনা",
+    "Instagram caption":"ইনস্টাগ্রাম ক্যাপশন",
+    "X post (standard)":"X পোস্ট (সাধারণ)",
+    "LinkedIn post":"লিংকডইন পোস্ট",
+    "Facebook post":"ফেসবুক পোস্ট",
+    "WhatsApp message":"হোয়াটসঅ্যাপ বার্তা",
+    "Counts visible characters, including spaces. Platform counting may differ.":"স্পেসসহ দৃশ্যমান অক্ষর গণনা করা হয়। প্ল্যাটফর্মের গণনার নিয়ম ভিন্ন হতে পারে।",
+    "Hashtag generator":"হ্যাশট্যাগ জেনারেটর",
+    "Keyword-based · runs locally":"কীওয়ার্ডভিত্তিক · ডিভাইসেই কাজ করে",
+    "TOPIC OR KEYWORDS":"বিষয় অথবা কীওয়ার্ড",
+    "TAG LANGUAGE":"হ্যাশট্যাগের ভাষা",
+    "NUMBER OF TAGS":"হ্যাশট্যাগের সংখ্যা",
+    "Auto detect":"স্বয়ংক্রিয়ভাবে শনাক্ত",
+    "বাংলা":"বাংলা",
+    "English":"ইংরেজি",
+    "5 tags":"৫টি",
+    "10 tags":"১০টি",
+    "15 tags":"১৫টি",
+    "Generate":"তৈরি করুন",
+    "Your suggested hashtags will appear here.":"আপনার তৈরি হ্যাশট্যাগ এখানে দেখা যাবে।",
+    "Copy hashtags":"হ্যাশট্যাগ কপি",
+    "Insert into post":"পোস্টে যুক্ত করুন",
+    "Live preview":"লাইভ প্রিভিউ",
+    "Your Page":"আপনার পেজ",
+    "Just now · 🌐":"এইমাত্র · 🌐",
+    "Your styled post will appear here…":"আপনার সাজানো পোস্ট এখানে দেখা যাবে…",
+    "DEMO IMAGE AREA":"নমুনা ছবির জায়গা",
+    "Like":"লাইক",
+    "Comment":"মন্তব্য",
+    "Share":"শেয়ার",
+    "Your styled message will appear here…":"আপনার সাজানো বার্তা এখানে দেখা যাবে…",
+    "Original audio":"মূল অডিও",
+    "YOUR PHOTO / REEL PREVIEW":"আপনার ছবি / রিল প্রিভিউ",
+    "View all comments · Just now":"সব মন্তব্য দেখুন · এইমাত্র",
+    "Your Instagram caption will appear here…":"আপনার ইনস্টাগ্রাম ক্যাপশন এখানে দেখা যাবে…",
+    "Text Studio":"টেক্সট স্টুডিও",
+    "Your post will appear here…":"আপনার পোস্ট এখানে দেখা যাবে…",
+    "Your Name":"আপনার নাম",
+    "· You":"· আপনি",
+    "Professional headline · Just now":"পেশাগত পরিচিতি · এইমাত্র",
+    "Your LinkedIn post will appear here…":"আপনার লিংকডইন পোস্ট এখানে দেখা যাবে…",
+    "Repost":"পুনরায় পোস্ট",
+    "Send":"পাঠান",
+    "Appearance":"চেহারা",
+    "Theme":"থিম",
+    "Choose how Text looks on this device":"এই ডিভাইসে Text কেমন দেখাবে তা বেছে নিন",
+    "☾ Light":"☾ লাইট",
+    "✹ Dark":"✹ ডার্ক",
+    "Auto":"স্বয়ংক্রিয়",
+    "Backup & restore":"ব্যাকআপ ও পুনরুদ্ধার",
+    "Export workspace":"ওয়ার্কস্পেস এক্সপোর্ট",
+    "Download drafts, history and stats as a JSON file":"খসড়া, ইতিহাস ও পরিসংখ্যান JSON ফাইলে ডাউনলোড করুন",
+    "Export backup":"ব্যাকআপ ডাউনলোড",
+    "Import workspace":"ওয়ার্কস্পেস ইমপোর্ট",
+    "Restore from a previously exported backup file":"আগে এক্সপোর্ট করা ব্যাকআপ ফাইল থেকে পুনরুদ্ধার করুন",
+    "Import backup":"ব্যাকআপ ইমপোর্ট",
+    "Keyboard shortcuts":"কিবোর্ড শর্টকাট",
+    "Search & commands":"খোঁজা ও কমান্ড",
+    "Exit full screen":"পূর্ণ পর্দা বন্ধ",
+    "Style selection":"নির্বাচিত লেখা সাজান",
+    "Right-click selected text":"নির্বাচিত লেখায় রাইট-ক্লিক",
+    "Danger zone":"সতর্কতা অঞ্চল",
+    "Clear all workspace data":"সব ওয়ার্কস্পেস তথ্য মুছুন",
+    "Deletes every draft, history version and setting from this device":"এই ডিভাইস থেকে সব খসড়া, ইতিহাস ও সেটিংস মুছে যাবে",
+    "Clear everything":"সব মুছে ফেলুন",
+    "Save as draft":"খসড়া হিসেবে সংরক্ষণ",
+    "Cancel":"বাতিল",
+    "Search drafts, history, templates, or run a command…":"খসড়া, ইতিহাস, টেমপ্লেট খুঁজুন অথবা কমান্ড চালান…",
+    "Are you sure?":"আপনি কি নিশ্চিত?",
+    "Confirm":"নিশ্চিত করুন",
+    "Cut":"কাট",
+    "Copy":"কপি",
+    "Bangla wrap ✦ … ✦":"বাংলা সাজ ✦ … ✦",
+    "Bangla wrap ৺ … ৺":"বাংলা সাজ ৺ … ৺",
+    "Snapshot":"সংরক্ষিত সংস্করণ",
+    "empty":"খালি",
+    "Pin":"পিন করুন",
+    "Unpin":"পিন সরান",
+    "Restore":"ফিরিয়ে আনুন",
+    "Delete":"মুছুন",
+    "No history yet — snapshots are saved automatically while you write.":"এখনো কোনো ইতিহাস নেই — লেখার সময় সংস্করণ স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে।",
+    "No drafts yet — write a post and use \"Save draft\".":"এখনো কোনো খসড়া নেই — পোস্ট লিখে “খসড়া সংরক্ষণ” ব্যবহার করুন।",
+    "Use template":"টেমপ্লেট ব্যবহার",
+    "Announcement":"ঘোষণা",
+    "Bengali Announcement":"বাংলা ঘোষণা",
+    "Event":"অনুষ্ঠান",
+    "Welcome Post":"স্বাগতম পোস্ট",
+    "Promotion":"প্রচার",
+    "Quote":"উক্তি",
+    "No activity yet — start writing in the Editor.":"এখনো কোনো কার্যক্রম নেই — এডিটরে লেখা শুরু করুন।",
+    "No matches":"কোনো ফলাফল নেই",
+    "Commands":"কমান্ড",
+    "Ready":"প্রস্তুত",
+    "Editing…":"সম্পাদনা চলছে…",
+    "Saved just now":"এইমাত্র সংরক্ষিত",
+    "Storage unavailable":"স্টোরেজ পাওয়া যাচ্ছে না",
+    "Nothing to copy yet":"কপি করার মতো কিছু নেই",
+    "Copied to clipboard":"ক্লিপবোর্ডে কপি হয়েছে",
+    "Could not copy — please copy manually":"কপি করা যায়নি — অনুগ্রহ করে নিজে কপি করুন",
+    "Nothing to save yet":"সংরক্ষণ করার মতো কিছু নেই",
+    "History is already empty":"ইতিহাস আগে থেকেই খালি",
+    "Deleted":"মুছে ফেলা হয়েছে",
+    "Workspace cleared":"ওয়ার্কস্পেস পরিষ্কার করা হয়েছে",
+    "Backup downloaded":"ব্যাকআপ ডাউনলোড হয়েছে",
+    "Backup imported":"ব্যাকআপ ইমপোর্ট হয়েছে",
+    "Could not read that backup file":"ব্যাকআপ ফাইলটি পড়া যায়নি",
+    "Template loaded":"টেমপ্লেট লোড হয়েছে",
+    "New post":"নতুন পোস্ট",
+    "Draft restored":"খসড়া ফিরিয়ে আনা হয়েছে",
+    "Version restored":"সংস্করণ ফিরিয়ে আনা হয়েছে",
+    "Choose an effect first":"প্রথমে একটি ইফেক্ট বেছে নিন",
+    "Write something first":"প্রথমে কিছু লিখুন",
+    "Advanced style applied":"উন্নত স্টাইল প্রয়োগ হয়েছে",
+    "Enter a topic or a few keywords first":"প্রথমে একটি বিষয় বা কয়েকটি কীওয়ার্ড লিখুন",
+    "Hashtags generated":"হ্যাশট্যাগ তৈরি হয়েছে",
+    "No usable keywords found":"ব্যবহারযোগ্য কীওয়ার্ড পাওয়া যায়নি",
+    "Hashtags copied":"হ্যাশট্যাগ কপি হয়েছে",
+    "Hashtags added to your post":"পোস্টে হ্যাশট্যাগ যুক্ত হয়েছে",
+    "Switch language":"ভাষা পরিবর্তন করুন",
+    "Generate Hashtags":"হ্যাশট্যাগ তৈরি করুন"
+  };
+  var attributeOriginals=new WeakMap();
+  var textOriginals=new WeakMap();
+  var currentLanguage='en';
+  function translatedText(node){
+    if(!textOriginals.has(node))textOriginals.set(node,node.nodeValue);
+    var original=textOriginals.get(node);
+    var trimmed=original.trim();
+    if(!trimmed)return;
+    var translated=currentLanguage==='bn'?(translations[trimmed]||trimmed):trimmed;
+    var leading=(original.match(/^\s*/)||[''])[0];
+    var trailing=(original.match(/\s*$/)||[''])[0];
+    var next=leading+translated+trailing;
+    if(node.nodeValue!==next)node.nodeValue=next;
+  }
+  function translatedAttributes(root){
+    var elements=[];
+    if(root.nodeType===1)elements.push(root);
+    if(root.querySelectorAll)elements=elements.concat(Array.from(root.querySelectorAll('[title],[placeholder],[aria-label]')));
+    elements.forEach(function(el){
+      var saved=attributeOriginals.get(el)||{};
+      ['title','placeholder','aria-label'].forEach(function(name){
+        if(!el.hasAttribute(name))return;
+        if(saved[name]===undefined)saved[name]=el.getAttribute(name);
+        var original=saved[name];
+        if(currentLanguage==='bn'&&translations[original])el.setAttribute(name,translations[original]);
+        else el.setAttribute(name,original);
+      });
+      attributeOriginals.set(el,saved);
+    });
+  }
+  function translateTree(root){
+    if(root.nodeType===3){translatedText(root);return;}
+    if(root.nodeType!==1&&root.nodeType!==9)return;
+    var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    var node;
+    while((node=walker.nextNode()))translatedText(node);
+    translatedAttributes(root);
+  }
+  function applyLanguage(language){
+    currentLanguage=language==='bn'?'bn':'en';
+    document.documentElement.lang=currentLanguage;
+    try{localStorage.setItem('textstudio_language',currentLanguage);}catch(e){}
+    translateTree(document.body);
+    button.textContent=currentLanguage==='en'?'বাংলা':'English';
+    button.setAttribute('aria-label',currentLanguage==='en'?'Switch language':'Change language');
+    button.title=currentLanguage==='en'?'Switch language':'ভাষা পরিবর্তন করুন';
+    document.title=currentLanguage==='bn'?'Text — সোশ্যাল মিডিয়া টেক্সট স্টুডিও':'Text — Social Media Text Studio';
+    var description=document.querySelector('meta[name="description"]');
+    if(description)description.content=currentLanguage==='bn'
+      ?'বাংলা ও ইংরেজি সোশ্যাল মিডিয়া লেখা সাজান, প্রিভিউ দেখুন এবং ডিভাইসেই খসড়া সংরক্ষণ করুন।'
+      :'A simple, private social media text studio. Style Bengali and English text, preview posts, save drafts and work offline.';
+    if(window.updatePlatformCounter)window.updatePlatformCounter();
+  }
+  button.addEventListener('click',function(){applyLanguage(currentLanguage==='en'?'bn':'en');});
+  var savedLanguage='en';
+  try{savedLanguage=localStorage.getItem('textstudio_language')||'en';}catch(e){}
+  applyLanguage(savedLanguage);
+  var observer=new MutationObserver(function(records){
+    records.forEach(function(record){
+      record.addedNodes.forEach(function(node){
+        if(node.nodeType===3)translatedText(node);
+        else if(node.nodeType===1)translateTree(node);
+      });
+    });
+  });
+  observer.observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 
